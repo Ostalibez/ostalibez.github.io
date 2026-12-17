@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ostali bez Sarajevo</title>
+<meta name="claude:search" content="Ostali bez je servis koji prikazuje najavljene prekide vode, struje, grijanja i plina u Kantonu Sarajevo. Posjetilac upiše ulicu i odmah vidi ima li najave za danas ili sutra, filtrira po općini i podijeli upozorenje komšijama preko Vibera ili WhatsAppa. Tamnoplava stranica u stilu aerodromske table polazaka, sa žutim akcentom i linijskim ikonama.">
+<meta name="description" content="Prekidi vode, struje, grijanja i plina u Sarajevu danas i sutra. Sve najave ViK-a, Elektroprivrede BiH, Toplana i Sarajevogasa na jednom mjestu. Upiši svoju ulicu.">
+<link rel="canonical" href="https://tronsanda-glitch.github.io/ostalibez/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0a1226">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="bs_BA">
+<meta property="og:site_name" content="Ostali bez">
+<meta property="og:title" content="Ostali bez – prekidi vode i struje u Sarajevu danas">
+<meta property="og:description" content="Upiši svoju ulicu i provjeri da li danas ili sutra ostaješ bez vode, struje, grijanja ili plina.">
+<meta property="og:url" content="https://tronsanda-glitch.github.io/ostalibez/">
+<meta property="og:image" content="https://tronsanda-glitch.github.io/ostalibez/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"Ostali bez","alternateName":"Ostali bez Sarajevo","url":"https://tronsanda-glitch.github.io/ostalibez/","inLanguage":"bs"},
+{"@type":"Organization","name":"Ostali bez","url":"https://tronsanda-glitch.github.io/ostalibez/","logo":"https://tronsanda-glitch.github.io/ostalibez/favicon.svg","areaServed":{"@type":"AdministrativeArea","name":"Kanton Sarajevo"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Zašto nema vode u Sarajevu danas?","acceptedAnswer":{"@type":"Answer","text":"Najčešće zbog redovnih popravki kvarova na vodovodnoj mreži. ViK objavljuje spisak ulica bez vode, a Ostali bez ga prikazuje na jednom mjestu, s pretragom po ulici."}},
+{"@type":"Question","name":"Gdje vidjeti planirana isključenja struje u Sarajevu?","acceptedAnswer":{"@type":"Answer","text":"Elektroprivreda BiH objavljuje planska isključenja po općinama, ulicama i kućnim brojevima. Na Ostali bez ih možeš filtrirati po općini i pretražiti po svojoj ulici."}},
+{"@type":"Question","name":"Koliko često se podaci ažuriraju?","acceptedAnswer":{"@type":"Answer","text":"Svakih 30 minuta, direktno iz javnih objava komunalnih preduzeća."}},
+{"@type":"Question","name":"Da li je Ostali bez zvanični servis?","acceptedAnswer":{"@type":"Answer","text":"Ne. Ostali bez je nezavisan servis koji prikazuje javne najave ViK-a, Elektroprivrede BiH, Toplana i Sarajevogasa, uz link na originalnu objavu."}}
+]}]}
+</script>
+<style>
+:root{color-scheme:light dark;--night:#0a1226;--night2:#111c38;--line-n:#22305a;--sig:#ffd400;--water:#3d9bff;--alert:#ff4d3d;--bg:light-dark(#ffffff,#0d1530);--ink:light-dark(#0a1226,#e9eefb);--soft:light-dark(#566079,#9aa6c4);--line:light-dark(#e4e7ef,#24305a);--panel:light-dark(#f4f6fb,#121c3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;font-feature-settings:"tnum" 1,"cv11" 1}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0 0 .45em}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-voda" viewBox="0 0 24 24"><path d="M12 2.8C9.6 6 5.5 10.6 5.5 14.6a6.5 6.5 0 0 0 13 0c0-4-4.1-8.6-6.5-11.8z"/><path d="M9 15.2a3.2 3.2 0 0 0 2.6 2.9"/></symbol>
+  <symbol id="i-struja" viewBox="0 0 24 24"><path d="M13.2 2.5 5 13.4h6.1l-1.3 8.1 8.2-10.9h-6.1z"/></symbol>
+  <symbol id="i-grijanje" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="4" height="12.5" rx="2"/><rect x="10" y="5.5" width="4" height="12.5" rx="2"/><rect x="16.5" y="5.5" width="4" height="12.5" rx="2"/><path d="M5.5 18v2.5M18.5 18v2.5M7.5 9h2.5M14 9h2.5M7.5 14.5h2.5M14 14.5h2.5"/></symbol>
+  <symbol id="i-plin" viewBox="0 0 24 24"><path d="M12 21.5a6.3 6.3 0 0 0 6.3-6.3c0-3.9-2.6-6-4-8.7-.5 1.8-1.5 2.9-2.6 3.4.1-2.8-1.3-5.3-3.4-7.4.2 3.3-3.6 6.4-3.6 11.4a7.3 7.3 0 0 0 7.3 7.6z"/><path d="M12 21.5c-1.7 0-2.9-1.2-2.9-2.9 0-1.9 1.7-2.9 2.2-4.5 1.2 1 3.6 2.4 3.6 4.5 0 1.7-1.2 2.9-2.9 2.9z"/></symbol>
+  <symbol id="i-trazi" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-dijeli" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></symbol>
+  <symbol id="i-sat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+</svg>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:var(--night);color:#fff;border-bottom:1px solid var(--line-n)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px "Inter Tight",sans-serif;text-decoration:none;letter-spacing:-.02em}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--sig);color:var(--night);display:grid;place-items:center}
+.mark svg{width:20px;height:20px;stroke-width:2.2}
+nav .links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px;color:#c6cfe6}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:#fff}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--sig);color:var(--night);font:700 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+@media(max-width:820px){nav .links{display:none}nav .cta{margin-left:auto}}
+</style>
+<nav aria-label="Glavna navigacija">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark"><svg class="ic"><use href="#i-voda"/></svg></span>Ostali bez</a>
+    <div class="links"><a href="#voda">Voda</a><a href="#struja">Struja</a><a href="#kako">Kako radi</a><a href="#pitanja">Pitanja</a><a href="#oglasavanje">Oglašavanje</a></div>
+    <a class="cta" href="https://www.instagram.com/ostalibez/">Zaprati @ostalibez</a>
+  </div>
+</nav>
+
+<style>
+.hero{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 85% -10%,#1d3a8a 0%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--sig);margin-bottom:18px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 4px #ffd40033}
+.hero h1{font-size:clamp(36px,5vw,58px);font-weight:800}
+.hero .lead{color:#b9c4e0;font-size:18px;max-width:46ch}
+.search{display:flex;align-items:center;gap:6px;margin-top:26px;background:#fff;border-radius:14px;padding:6px 6px 6px 16px;max-width:560px;box-shadow:0 14px 40px #0006}
+.search .ic{color:#7a849e}
+.search input{flex:1;border:0;outline:0;font:500 17px Inter,sans-serif;padding:12px 8px;min-height:50px;color:#0a1226;background:transparent}
+.search button{border:0;border-radius:10px;background:var(--sig);color:var(--night);font:700 16px Inter,sans-serif;padding:0 22px;min-height:50px;cursor:pointer}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px;color:#8f9bbd}
+.sugg button{background:#ffffff10;border:1px solid #ffffff22;color:#dfe5f5;border-radius:999px;padding:6px 12px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:36px}
+.res{margin-top:18px;max-width:560px;border-radius:14px;padding:16px 18px;display:none;background:#ffffff0d;border:1px solid #ffffff1f}
+.res.show{display:block}
+.res.hit{border-color:var(--sig);background:#ffd4000f}
+.res b{color:var(--sig)}
+.res ul{margin:8px 0 12px;padding-left:18px}
+.sharebar{display:flex;flex-wrap:wrap;gap:8px}
+.sharebar a,.sharebar button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid #ffffff2a;background:#ffffff0c;color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.sharebar .ic{width:18px;height:18px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.board{background:#060c1c;border:1px solid var(--line-n);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px #0008}
+.board-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line-n);font-size:14px;color:#8f9bbd}
+.board-h strong{color:#fff;font:700 16px "Inter Tight",sans-serif}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--sig);font-weight:600}
+.brow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid #16213f}
+.brow:last-child{border-bottom:0}
+.bi{width:36px;height:36px;border-radius:9px;display:grid;place-items:center}
+.bi.voda{background:#3d9bff1f;color:var(--water)}.bi.struja{background:#ffd4001f;color:var(--sig)}
+.bn{font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bs{font-size:13px;color:#8090b6}
+.bt{font:700 15px "Inter Tight",sans-serif;color:var(--sig);text-align:right;white-space:nowrap}
+.bt small{display:block;font:500 12px Inter,sans-serif;color:#8090b6}
+.board-f{padding:12px 18px;font-size:13px;color:#8090b6;border-top:1px solid var(--line-n);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.board-f a{color:#dfe5f5}
+@media(max-width:600px){.brow:nth-child(n+5){display:none}.brow{padding:10px 14px;grid-template-columns:34px minmax(0,1fr) auto}.bi{width:32px;height:32px}.board-h{padding:12px 14px}.hero h1{font-size:34px}.hero .lead{font-size:16px}}
+</style>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker"><span class="dot"></span><span id="kick">Najave za Kanton Sarajevo</span></div>
+      <h1>Ko danas ostaje bez vode i struje u Sarajevu?</h1>
+      <p class="lead">Sve najavljene prekide vode, struje, grijanja i plina skupljamo s četiri stranice na jedno mjesto. Upiši svoju ulicu i saznaj prije nego otvoriš česmu.</p>
+      <form class="search" id="sf" role="search">
+        <svg class="ic"><use href="#i-trazi"/></svg>
+        <input id="q" name="ulica" placeholder="Upiši svoju ulicu" aria-label="Tvoja ulica" autocomplete="off">
+        <button type="submit">Provjeri</button>
+      </form>
+      <div class="sugg" id="sugg"></div>
+      <div class="res" id="res" role="status" aria-live="polite"></div>
+    </div>
+    <div class="board" aria-label="Najave prekida">
+      <div class="board-h"><strong>Najavljeni prekidi</strong><span class="live"><span class="dot"></span><span id="upd">učitavam…</span></span></div>
+      <div id="brows"></div>
+      <div class="board-f"><span id="bmore"></span><a href="#struja">Sve najave</a></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.stats{background:var(--night2);color:#fff;border-top:1px solid var(--line-n)}
+.stats .band{padding-block:22px}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.st{display:flex;gap:14px;align-items:flex-start;padding:6px 20px;border-left:1px solid var(--line-n)}
+.st:first-child{border-left:0;padding-left:0}
+.st .ic{width:28px;height:28px;margin-top:2px}
+.st .n{font:800 28px/1 "Inter Tight",sans-serif}
+.st .l{font-size:14px;color:#9aa6c4}
+.s-voda{color:var(--water)}.s-struja{color:var(--sig)}.s-grij{color:#ff8a5c}.s-plin{color:#7ee0b8}
+@media(max-width:820px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.st:nth-child(3){border-left:0;padding-left:0}}
+</style>
+<section class="stats" aria-label="Pregled po uslugama">
+  <div class="band"><div class="wrap">
+    <div class="st"><svg class="ic s-voda"><use href="#i-voda"/></svg><div><div class="n" id="nv">–</div><div class="l">ulica bez vode, danas i sutra</div></div></div>
+    <div class="st"><svg class="ic s-struja"><use href="#i-struja"/></svg><div><div class="n" id="ns">–</div><div class="l">ulica bez struje, danas i sutra</div></div></div>
+    <div class="st"><svg class="ic s-grij"><use href="#i-grijanje"/></svg><div><div class="n" id="ng">–</div><div class="l" id="lg">Toplane</div></div></div>
+    <div class="st"><svg class="ic s-plin"><use href="#i-plin"/></svg><div><div class="n" id="np">–</div><div class="l" id="lp">Sarajevogas</div></div></div>
+  </div></div>
+</section>
+
+<style>
+.sponsor{border-bottom:1px solid var(--line)}
+.sponsor .band{padding-block:16px}
+.sponsor .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;font-size:15px}
+.tag{font-size:12px;font-weight:700;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin-right:10px}
+.sponsor a{font-weight:600}
+</style>
+<aside class="sponsor" aria-label="Sponzor">
+  <div class="band"><div class="wrap"><span><span class="tag">Sponzor</span><span id="spt">Ovo mjesto je slobodno: vaš oglas vide ljudi kojima baš danas treba vodoinstalater, bojler ili agregat.</span></span><a href="#oglasavanje">Postanite sponzor</a></div></div>
+</aside>
+
+<style>
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-h p{color:var(--soft);margin:0}
+.ttl{display:flex;align-items:center;gap:12px}
+.ttl .bi{width:44px;height:44px;border-radius:12px}
+.ttl .ic{width:26px;height:26px}
+.ttl h2{margin:0}
+.bi.voda{background:#3d9bff1f;color:var(--water)}.bi.struja{background:#ffd40026;color:#b38f00}
+:root[data-theme=dark] .bi.struja{color:var(--sig)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bi.struja{color:var(--sig)}}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vcard{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.vmeta{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin-bottom:8px}
+.vmeta .ic{width:18px;height:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 10px;font-size:14px;font-weight:500}
+.chip.hit{background:var(--sig);border-color:var(--sig);color:#0a1226}
+.src{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="voda">
+  <div class="wrap">
+    <div class="sec-h"><div class="ttl"><span class="bi voda"><svg class="ic"><use href="#i-voda"/></svg></span><h2>Bez vode</h2></div><p>Najave ViK-a za danas i sutra.</p></div>
+    <div class="vgrid" id="vlist"></div>
+  </div>
+</section>
+
+<style>
+#struja{background:var(--panel)}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filter button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:0 14px;min-height:40px;font:600 14px Inter,sans-serif;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+:root[data-theme=dark] .filter button[aria-pressed=true]{background:var(--sig);color:#0a1226;border-color:var(--sig)}
+.tbl{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:12px 16px;border-bottom:1px solid var(--line)}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr.hit td{background:#ffd4001f}
+td.t{white-space:nowrap;font-weight:700}
+td:nth-child(3){max-width:340px}
+td .s{font-size:13px;color:var(--soft)}
+.more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;min-height:48px;cursor:pointer}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{border:0;padding:0;font-size:14px;color:var(--soft)}.stack td:first-child{grid-column:1;font-size:16px;color:var(--ink)}.stack td:nth-child(2){display:none}.stack td:nth-child(3){grid-column:1}.stack td:nth-child(3)::before{content:attr(data-o) ' · '}.stack td:nth-child(3){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.stack td.t{grid-column:2;grid-row:1/span 3;text-align:right;color:var(--ink);font-size:15px}.stack tr.hit{background:#ffd4001f}.stack tr.hit td{background:none}}
+</style>
+<section class="band" id="struja">
+  <div class="wrap">
+    <div class="sec-h"><div class="ttl"><span class="bi struja"><svg class="ic"><use href="#i-struja"/></svg></span><h2>Bez struje</h2></div><p>Planska isključenja Elektroprivrede BiH za Kanton Sarajevo.</p></div>
+    <div class="filter" id="opc" role="group" aria-label="Općina"></div>
+    <div class="tbl"><div class="scroll"><table class="stack"><thead><tr><th>Ulica</th><th>Općina</th><th>Kućni brojevi</th><th>Kada</th></tr></thead><tbody id="tb"></tbody></table></div><button class="more" id="more" type="button" hidden>Prikaži sve</button></div>
+    <p class="src" id="ssrc" style="margin-top:12px"></p>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:8px}
+.steps h3{display:flex;gap:10px;align-items:center}
+.steps .num{width:30px;height:30px;border-radius:8px;background:var(--night);color:var(--sig);display:grid;place-items:center;font:800 15px "Inter Tight",sans-serif;flex:none}
+:root[data-theme=dark] .steps .num{background:var(--sig);color:#0a1226}
+.steps p{color:var(--soft)}
+.srcs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.srcs a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600;text-decoration:none}
+.srcs .ic{width:18px;height:18px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="kako">
+  <div class="wrap">
+    <h2>Kako radi</h2>
+    <div class="steps">
+      <div><h3><span class="num">1</span>Čitamo četiri izvora</h3><p>Svakih 30 minuta provjeravamo javne najave ViK-a, Elektroprivrede BiH, Toplana i Sarajevogasa.</p></div>
+      <div><h3><span class="num">2</span>Slažemo po ulicama</h3><p>Sve najave sredimo po ulicama i općinama, da svoju ulicu nađeš za par sekundi.</p></div>
+      <div><h3><span class="num">3</span>Javljamo ujutro</h3><p>Svako jutro u 7:00 pregled ide na Instagram i Viber, da se stigneš pripremiti.</p></div>
+    </div>
+    <div class="srcs">
+      <a href="https://www.viksa.ba/objave/servisne_informacije"><svg class="ic s-voda"><use href="#i-voda"/></svg>ViK Sarajevo</a>
+      <a href="https://www.epbih.ba/stranica/servisne-informacije"><svg class="ic s-struja"><use href="#i-struja"/></svg>Elektroprivreda BiH</a>
+      <a href="https://www.toplanesarajevo.ba/korisnici/obavijest-o-radovima"><svg class="ic s-grij"><use href="#i-grijanje"/></svg>Toplane Sarajevo</a>
+      <a href="https://www.sarajevogas.ba/category/vijesti/servisna-informacija/"><svg class="ic s-plin"><use href="#i-plin"/></svg>Sarajevogas</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.follow{background:var(--sig);color:#0a1226}
+.follow .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.follow h2{margin-bottom:.3em}
+.follow p{margin:0}
+.fbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.fbtns a{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:12px;background:#0a1226;color:#fff;font:700 16px Inter,sans-serif;text-decoration:none}
+.fbtns a.alt{background:transparent;color:#0a1226;box-shadow:inset 0 0 0 2px #0a1226}
+@media(max-width:820px){.follow .wrap{grid-template-columns:minmax(0,1fr)}.fbtns{justify-content:flex-start}}
+</style>
+<section class="follow band" aria-label="Prati nas">
+  <div class="wrap">
+    <div><h2>Saznaj prije komšija</h2><p>Jutarnji pregled u 7:00 svaki dan. Besplatno, bez reklama koje smetaju.</p></div>
+    <div class="fbtns"><a href="https://www.instagram.com/ostalibez/">Instagram</a><a class="alt" href="#" id="shareSite">Podijeli stranicu</a></div>
+  </div>
+</section>
+
+<style>
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:700 18px "Inter Tight",sans-serif;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-weight:400;color:var(--soft)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft)}
+@media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="pitanja">
+  <div class="wrap faq">
+    <div><h2>Česta pitanja</h2><p class="src">Ne nalaziš odgovor? Piši nam na Instagramu.</p></div>
+    <div>
+      <details><summary>Zašto nema vode u Sarajevu danas?</summary><p>Najčešće zbog redovnih popravki kvarova na vodovodnoj mreži. ViK objavljuje spisak ulica bez vode, a mi ga prikazujemo na jednom mjestu, s pretragom po ulici.</p></details>
+      <details><summary>Gdje vidjeti planirana isključenja struje u Sarajevu?</summary><p>Elektroprivreda BiH objavljuje planska isključenja po općinama, ulicama i kućnim brojevima. Ovdje ih filtriraš po općini i pretražuješ po svojoj ulici.</p></details>
+      <details><summary>Koliko često se podaci ažuriraju?</summary><p>Svakih 30 minuta, direktno iz javnih objava komunalnih preduzeća.</p></details>
+      <details><summary>Da li je Ostali bez zvanični servis?</summary><p>Ne. Ostali bez je nezavisan servis koji prikazuje javne najave ViK-a, Elektroprivrede BiH, Toplana i Sarajevogasa, uz link na originalnu objavu. Za hitne kvarove vode zovi dispečerski centar ViK-a: 033/210-707.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+#oglasavanje{background:var(--night);color:#fff}
+.ads{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
+.ads p{color:#b9c4e0}
+.plist{display:grid;gap:12px}
+.pi{display:flex;justify-content:space-between;gap:16px;padding:18px 20px;border:1px solid var(--line-n);border-radius:14px;background:#ffffff06}
+.pi b{display:block;font:700 17px "Inter Tight",sans-serif}
+.pi span{font-size:14px;color:#9aa6c4}
+.pi .pr{font:800 20px "Inter Tight",sans-serif;color:var(--sig);white-space:nowrap}
+@media(max-width:820px){.ads{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="oglasavanje">
+  <div class="wrap ads">
+    <div><h2>Oglašavanje</h2><p>Kad neko ostane bez vode ili struje, treba mu vodoinstalater, električar, bojler ili agregat. Vaš oglas vidi baš u tom trenutku.</p><a class="cta" href="https://www.instagram.com/ostalibez/">Pišite nam na Instagramu</a></div>
+    <div class="plist">
+      <div class="pi"><div><b>Sponzor sedmice</b><span>Logo i rečenica u svakom jutarnjem pregledu i na vrhu stranice, 7 dana</span></div><div class="pr">od 30 KM</div></div>
+      <div class="pi"><div><b>Provjereni majstor</b><span>Stalno mjesto na stranici, po kategoriji i općini</span></div><div class="pr">od 20 KM/mj</div></div>
+      <div class="pi"><div><b>Hitna objava</b><span>Npr. dostava vode danas u naselju bez vode</span></div><div class="pr">od 15 KM</div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:#060c1c;color:#8f9bbd;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer p{max-width:70ch;margin:0}
+footer .logo{color:#fff}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark"><svg class="ic"><use href="#i-voda"/></svg></span>Ostali bez</a>
+    <p>Nezavisan servis, nije povezan s ViK-om, Elektroprivredom BiH, Toplanama ni Sarajevogasom. Prikazujemo samo njihove javne najave, uz link na original. © 2026 Ostali bez</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const SITE='https://tronsanda-glitch.github.io/ostalibez/';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).toLowerCase().replace(/đ/g,'dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const DAN=['nedjelja','ponedjeljak','utorak','srijeda','četvrtak','petak','subota'];
+const iso=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+const TODAY=iso(new Date()),TOM=iso(new Date(Date.now()+864e5));
+const dlabel=d=>d===TODAY?'danas':d===TOM?'sutra':(()=>{const[y,m,dd]=d.split('-');return DAN[new Date(+y,+m-1,+dd).getDay()]+' '+(+dd)+'. '+(+m)+'.'})();
+const vdate=o=>{const m=o.match(/^(\d+)\.(\d+)\.\d+ (\S+)/);return m?`${+m[1]}. ${+m[2]}. u ${m[3]}`:o};
+const icon=k=>`<svg class="ic"><use href="#i-${k}"/></svg>`;
+let D=null,op='Sve',q='',all=false;
+const rowsS=()=>D.struja.filter(r=>r[3]>=TODAY);
+const hit=n=>{const x=norm(q);return x.length>2&&norm(n).includes(x)};
+function board(){
+  const v=D.voda.flatMap(x=>x.ulice.map(u=>({k:'voda',n:u,s:'Voda · ViK',t:dlabel(x.datum),sub:'do poslije podne'})));
+  const s=rowsS().map(r=>({k:'struja',n:r[1],s:'Struja · '+r[0],t:r[4],sub:dlabel(r[3])}));
+  const seen=new Set(),list=[];
+  for(const x of [...v.slice(0,3),...s,...v.slice(3)]){const key=x.k+x.n+x.t;if(!seen.has(key)){seen.add(key);list.push(x)}}
+  $('brows').innerHTML=list.slice(0,7).map(x=>`<div class="brow"><span class="bi ${x.k}">${icon(x.k)}</span><div><div class="bn">${esc(x.n)}</div><div class="bs">${esc(x.s)}</div></div><div class="bt">${esc(x.t)}<small>${esc(x.sub)}</small></div></div>`).join('')||'<div class="brow"><div></div><div class="bn">Nema najava</div><div></div></div>';
+  const vis=matchMedia('(max-width:600px)').matches?4:7;$('bmore').textContent=list.length>vis?`i još ${list.length-vis} ulica`:'';
+}
+function render(){
+  if(!D)return;
+  const S=rowsS();
+  const [d,t]=D.azurirano.split(' ');const[y,m,dd]=d.split('-');
+  $('upd').textContent=`ažurirano ${+dd}. ${+m}. u ${t}`;
+  $('nv').textContent=new Set(D.voda.flatMap(x=>x.ulice)).size;
+  $('ns').textContent=new Set(S.map(r=>r[1])).size;
+  $('ng').textContent=D.status.grijanje.ok?'Uredno':'Provjeri';$('lg').textContent='grijanje · Toplane';$('lg').title=D.status.grijanje.tekst;
+  $('np').textContent=D.status.plin.ok?'Uredno':'Provjeri';$('lp').textContent='plin · Sarajevogas';$('lp').title=D.status.plin.tekst;
+  board();
+  $('vlist').innerHTML=D.voda.map(v=>`<article class="vcard"><div class="vmeta"><svg class="ic"><use href="#i-sat"/></svg>Radovi ${esc(dlabel(v.datum))} · objavljeno ${esc(vdate(v.objava))}</div><p>${esc(v.naslov||'')} ${esc(v.napomena)}</p><div class="chips">${v.ulice.map(u=>`<span class="chip${hit(u)?' hit':''}">${esc(u)}</span>`).join('')}</div><a class="src" href="${esc(v.izvor)}">Originalna objava ViK-a</a></article>`).join('');
+  const ops=['Sve',...new Set(S.map(r=>r[0]))];
+  $('opc').innerHTML=ops.map(o=>`<button type="button" data-o="${esc(o)}" aria-pressed="${o===op}">${esc(o)}</button>`).join('');
+  const shown=S.filter(r=>op==='Sve'||r[0]===op).sort((a,b)=>hit(b[1])-hit(a[1]));
+  const lim=all?shown:shown.slice(0,15);
+  $('tb').innerHTML=lim.map(r=>`<tr class="${hit(r[1])?'hit':''}"><td><b>${esc(r[1])}</b></td><td>${esc(r[0])}</td><td data-o="${esc(r[0])}">${esc(r[2])}</td><td class="t">${esc(r[4])}<div class="s">${esc(dlabel(r[3]))}</div></td></tr>`).join('')||'<tr><td colspan="4">Nema najava za odabranu općinu.</td></tr>';
+  $('more').hidden=shown.length<=15||all;$('more').textContent=`Prikaži svih ${shown.length}`;
+  $('ssrc').innerHTML=`Izvor: <a href="${esc(D.struja_izvor)}">planska isključenja Elektroprivrede BiH</a>`;
+  if(D.sponzor)$('spt').textContent=D.sponzor;
+  const streets=[...new Set([...(D.voda[0]?.ulice||[]).slice(0,2),...S.slice(0,2).map(r=>r[1])])];
+  $('sugg').innerHTML=streets.length?'Probaj: '+streets.map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join(''):'';
+}
+function share(text){
+  const u=encodeURIComponent(text+' '+SITE);
+  return `<div class="sharebar"><a href="viber://forward?text=${u}">Viber</a><a href="https://wa.me/?text=${u}">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE)}">Facebook</a><button type="button" data-copy="${esc(text+' '+SITE)}">${icon('dijeli')}Kopiraj</button></div>`;
+}
+function search(){
+  const res=$('res');
+  if(norm(q).length<3){res.className='res';render();return}
+  const v=D.voda.filter(x=>x.ulice.some(hit));
+  const s=rowsS().filter(r=>hit(r[1]));
+  let h,txt;
+  if(!v.length&&!s.length){h=`Za <b>${esc(q)}</b> trenutno nema najavljenih prekida. Sutra ujutro provjeravamo ponovo.`;txt=`Provjeri da li tvoja ulica ostaje bez vode ili struje:`;res.className='res show'}
+  else{
+    const li=[...v.map(x=>`Voda: ${dlabel(x.datum)} radovi na mreži, voda se vraća poslije podne`),...s.map(r=>`Struja: ${dlabel(r[3])} ${r[4]}, ${r[1]} ${r[2]}`)];
+    h=`Najave za <b>${esc(q)}</b>:<ul>${li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>Javi komšijama:`;
+    txt=`Ostali bez: ${li[0]}.`;res.className='res show hit';
+  }
+  res.innerHTML=h+share(txt);render();
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-copy]');
+  if(c){navigator.clipboard?.writeText(c.dataset.copy).then(()=>{c.lastChild.textContent='Kopirano'}).catch(()=>{});}
+  const s=e.target.closest('[data-s]');if(s){$('q').value=q=s.dataset.s;search()}
+  const o=e.target.closest('[data-o]');if(o){op=o.dataset.o;all=false;render()}
+});
+$('more').addEventListener('click',()=>{all=true;render()});
+$('shareSite').addEventListener('click',e=>{e.preventDefault();const t='Ostali bez – prekidi vode i struje u Sarajevu na jednom mjestu: '+SITE;if(navigator.share)navigator.share({title:'Ostali bez',url:SITE}).catch(()=>{});else navigator.clipboard?.writeText(t).then(()=>{e.target.textContent='Link kopiran'}).catch(()=>{})});
+$('sf').addEventListener('submit',e=>{e.preventDefault();q=$('q').value;search()});
+$('q').addEventListener('input',e=>{q=e.target.value;if(D)search()});
+const pre=new URLSearchParams(location.search).get('ulica');if(pre)$('q').value=q=pre;
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;q?search():render()}).catch(()=>{$('upd').textContent='najave trenutno nedostupne'});
+}
+</script>
+</body>
+</html>
