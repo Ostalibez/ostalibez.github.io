@@ -2,7 +2,7 @@
 
 Najave prekida vode, struje, grijanja i plina u Kantonu Sarajevo, na jednom mjestu.
 
-Stranica: https://tronsanda-glitch.github.io/ostalibez/
+Stranica: https://ostalibez.github.io/
 
 ## Kako radi
 

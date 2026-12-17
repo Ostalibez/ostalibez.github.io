@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tronsanda-glitch.github.io/ostalibez/sitemap.xml
+Sitemap: https://ostalibez.github.io/sitemap.xml

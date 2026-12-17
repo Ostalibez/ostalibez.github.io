@@ -30,7 +30,7 @@ KS = {"Centar", "Stari Grad", "Novo Sarajevo", "Novi Grad", "Ilidža", "Vogošć
 
 
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (OstaliBez; +https://tronsanda-glitch.github.io/ostalibez/)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (OstaliBez; +https://ostalibez.github.io/)"})
     with urllib.request.urlopen(req, timeout=40) as r:
         return r.read().decode("utf-8", errors="replace")
 
