@@ -1,12 +1,16 @@
 name: Osvježi najave
 
+# GitHub zakazana pokretanja često preskače, pa jedno pokretanje radi oko 5,5 sati,
+# osvježava najave svakih 30 minuta i na kraju samo pokrene sljedeće.
+# Rezerva: zakazano svakih 6 sati, ako se lanac ikad prekine.
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: osvjezi
@@ -15,22 +19,33 @@ concurrency:
 jobs:
   osvjezi:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Skupi najave
-        run: python scripts/update.py
-      - name: Sačuvaj ako ima promjena
+      - name: Osvježavaj svakih 30 minuta
         run: |
           git config user.name "ostalibez-bot"
           git config user.email "ostalibez-bot@users.noreply.github.com"
-          git add data.json arhiva
-          if git diff --cached --quiet; then
-            echo "Nema promjena."
-          else
-            git commit -m "Najave $(TZ=Europe/Sarajevo date '+%d.%m.%Y %H:%M')"
-            git push
-          fi
+          for i in $(seq 1 11); do
+            echo "== Krug $i: $(TZ=Europe/Sarajevo date '+%d.%m.%Y %H:%M')"
+            for pokusaj in 1 2 3; do
+              git fetch -q origin main && git reset -q --hard origin/main
+              python scripts/update.py || { echo "update.py nije uspio"; break; }
+              git add data.json arhiva
+              if git diff --cached --quiet; then echo "Nema promjena."; break; fi
+              git commit -q -m "Najave $(TZ=Europe/Sarajevo date '+%d.%m.%Y %H:%M')"
+              if git push -q origin HEAD:main; then echo "Sačuvano."; break; fi
+              echo "Push nije uspio, pokušavam ponovo."; sleep 15
+            done
+            if [ "$i" -lt 11 ]; then sleep 1800; fi
+          done
+      - name: Pokreni sljedeći krug
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run osvjezi.yml --ref main --repo "$GITHUB_REPOSITORY"
