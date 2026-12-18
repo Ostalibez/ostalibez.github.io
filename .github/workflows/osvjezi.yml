@@ -13,7 +13,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: osvjezi
+  group: osvjezi-petlja
   cancel-in-progress: false
 
 jobs:
