@@ -2,8 +2,9 @@ name: Facebook i Instagram objava
 
 on:
   schedule:
-    # Pokreće se odmah iza Viber objave (7:00 po sarajevskom vremenu). Program sam pazi da objavi samo jednom.
+    # Odmah iza Viber objave (7:00 i 20:00 po sarajevskom vremenu). Program sam pazi da objavi samo jednom.
     - cron: "15 5,6,7 * * *"
+    - cron: "15 18,19,20 * * *"
   workflow_dispatch:
     inputs:
       akcija:
