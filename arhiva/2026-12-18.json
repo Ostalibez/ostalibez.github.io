@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-18 13:47",
+ "azurirano": "2026-12-18 16:06",
  "status": {
   "grijanje": {
    "ok": false,
@@ -13,6 +13,16 @@
   }
  },
  "voda": [
+  {
+   "datum": "2026-12-21",
+   "objava": "18.12.2026 15:52",
+   "naslov": "Informacija o planiranim radovima na vodovodnoj mreži za dane 19., 20. i 21.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Dr"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12276"
+  },
   {
    "datum": "2026-12-18",
    "objava": "18.12.2026 08:23",
