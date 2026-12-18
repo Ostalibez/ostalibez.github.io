@@ -1,0 +1,16 @@
+{
+  "name": "Ostali bez – prekidi vode i struje u Sarajevu",
+  "short_name": "Ostali bez",
+  "description": "Najave prekida vode, struje, grijanja i plina u Kantonu Sarajevo.",
+  "lang": "bs",
+  "start_url": "./?izvor=pocetni-ekran",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1226",
+  "theme_color": "#0a1226",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

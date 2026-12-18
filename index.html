@@ -19,6 +19,12 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Ostali bez">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
@@ -58,6 +64,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   <symbol id="i-plin" viewBox="0 0 24 24"><path d="M12 21.5a6.3 6.3 0 0 0 6.3-6.3c0-3.9-2.6-6-4-8.7-.5 1.8-1.5 2.9-2.6 3.4.1-2.8-1.3-5.3-3.4-7.4.2 3.3-3.6 6.4-3.6 11.4a7.3 7.3 0 0 0 7.3 7.6z"/><path d="M12 21.5c-1.7 0-2.9-1.2-2.9-2.9 0-1.9 1.7-2.9 2.2-4.5 1.2 1 3.6 2.4 3.6 4.5 0 1.7-1.2 2.9-2.9 2.9z"/></symbol>
   <symbol id="i-trazi" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
   <symbol id="i-dijeli" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></symbol>
+  <symbol id="i-kuca" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></symbol>
   <symbol id="i-sat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
 </svg>
 
@@ -103,6 +110,14 @@ nav .links a:hover{color:#fff}
 .sharebar{display:flex;flex-wrap:wrap;gap:8px}
 .sharebar a,.sharebar button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid #ffffff2a;background:#ffffff0c;color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
 .sharebar .ic{width:18px;height:18px}
+.mine{margin-top:18px;max-width:560px;border-radius:14px;padding:14px 16px;background:#ffffff0d;border:1px solid #ffffff1f;display:flex;gap:12px;align-items:flex-start}
+.mine[hidden],.inst[hidden]{display:none}
+.mine.alert{background:#ffd40014;border-color:var(--sig)}
+.mine .ic{width:22px;height:22px;color:var(--sig);margin-top:2px}
+.mine b{color:#fff}.mine p{margin:2px 0 0;color:#c6cfe6;font-size:15px}
+.mine button,.res .save{background:none;border:0;color:var(--sig);font:600 14px Inter,sans-serif;padding:6px 0;cursor:pointer;text-decoration:underline;min-height:32px}
+.inst{margin-top:14px;max-width:560px;display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px dashed #ffffff33;border-radius:14px;padding:12px 14px;font-size:14px;color:#c6cfe6}
+.inst button{border:0;border-radius:9px;background:#ffffff1a;color:#fff;font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;cursor:pointer;flex:none}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
@@ -134,7 +149,9 @@ nav .links a:hover{color:#fff}
         <button type="submit">Provjeri</button>
       </form>
       <div class="sugg" id="sugg"></div>
+      <div class="mine" id="mine" hidden></div>
       <div class="res" id="res" role="status" aria-live="polite"></div>
+      <div class="inst" id="inst" hidden><span id="instt">Dodaj Ostali bez na početni ekran telefona, da ti je uvijek pri ruci.</span><span><button type="button" id="instb">Dodaj</button> <button type="button" id="instx" aria-label="Zatvori">Ne sada</button></span></div>
     </div>
     <div class="board" aria-label="Najave prekida">
       <div class="board-h"><strong>Najavljeni prekidi</strong><span class="live"><span class="dot"></span><span id="upd">učitavam…</span></span></div>
@@ -345,6 +362,20 @@ const dlabel=d=>d===TODAY?'danas':d===TOM?'sutra':(()=>{const[y,m,dd]=d.split('-
 const vdate=o=>{const m=o.match(/^(\d+)\.(\d+)\.\d+ (\S+)/);return m?`${+m[1]}. ${+m[2]}. u ${m[3]}`:o};
 const icon=k=>`<svg class="ic"><use href="#i-${k}"/></svg>`;
 let D=null,op='Sve',q='',all=false;
+const KEY='ostalibez-ulica';
+const store={get(){try{return localStorage.getItem(KEY)||''}catch(_){return''}},set(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(_){}}};
+let mine=store.get();
+const hitFor=(name,str)=>{const x=norm(str);return x.length>2&&norm(name).includes(x)};
+function mineBox(){
+  const box=$('mine');
+  if(!mine||!D){box.hidden=true;return}
+  const v=D.voda.filter(x=>x.ulice.some(u=>hitFor(u,mine)));
+  const s=rowsS().filter(r=>hitFor(r[1],mine));
+  const li=[...v.map(x=>`voda ${dlabel(x.datum)}, do poslije podne`),...s.map(r=>`struja ${dlabel(r[3])} ${r[4]}`)];
+  box.className='mine'+(li.length?' alert':'');
+  box.innerHTML=`<svg class="ic"><use href="#i-kuca"/></svg><div><b>Tvoja ulica: ${esc(mine)}</b><p>${li.length?'Najavljeno: '+esc([...new Set(li)].join(' · ')):'Nema najavljenih prekida. Provjeravamo svakih 30 minuta.'}</p><button type="button" data-forget>Promijeni ulicu</button></div>`;
+  box.hidden=false;
+}
 const rowsS=()=>D.struja.filter(r=>r[3]>=TODAY);
 const hit=n=>{const x=norm(q);return x.length>2&&norm(n).includes(x)};
 function board(){
@@ -374,6 +405,7 @@ function render(){
   $('more').hidden=shown.length<=15||all;$('more').textContent=`Prikaži svih ${shown.length}`;
   $('ssrc').innerHTML=`Izvor: <a href="${esc(D.struja_izvor)}">planska isključenja Elektroprivrede BiH</a>`;
   if(D.sponzor)$('spt').textContent=D.sponzor;
+  mineBox();
   const streets=[...new Set([...(D.voda[0]?.ulice||[]).slice(0,2),...S.slice(0,2).map(r=>r[1])])];
   $('sugg').innerHTML=streets.length?'Probaj: '+streets.map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join(''):'';
 }
@@ -393,11 +425,14 @@ function search(){
     h=`Najave za <b>${esc(q)}</b>:<ul>${li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>Javi komšijama:`;
     txt=`Ostali bez: ${li[0]}.`;res.className='res show hit';
   }
-  res.innerHTML=h+share(txt);render();
+  const saveBtn=norm(mine)===norm(q)?'':`<button type="button" class="save" data-save="${esc(q.trim())}">Zapamti ovo kao moju ulicu</button>`;
+  res.innerHTML=h+share(txt)+saveBtn;render();
 }
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-copy]');
   if(c){navigator.clipboard?.writeText(c.dataset.copy).then(()=>{c.lastChild.textContent='Kopirano'}).catch(()=>{});}
+  const sv=e.target.closest('[data-save]');if(sv){mine=sv.dataset.save;store.set(mine);sv.remove();mineBox();$('res').className='res';}
+  if(e.target.closest('[data-forget]')){mine='';store.set('');mineBox();$('q').value='';$('q').focus();}
   const s=e.target.closest('[data-s]');if(s){$('q').value=q=s.dataset.s;search()}
   const o=e.target.closest('[data-o]');if(o){op=o.dataset.o;all=false;render()}
 });
@@ -406,7 +441,18 @@ $('shareSite').addEventListener('click',e=>{e.preventDefault();const t='Ostali b
 $('sf').addEventListener('submit',e=>{e.preventDefault();q=$('q').value;search()});
 $('q').addEventListener('input',e=>{q=e.target.value;if(D)search()});
 const pre=new URLSearchParams(location.search).get('ulica');if(pre)$('q').value=q=pre;
-fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;q?search():render()}).catch(()=>{$('upd').textContent='najave trenutno nedostupne'});
+const LIVE=location.hostname==='ostalibez.github.io';
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const dismissed=()=>{try{return localStorage.getItem('ostalibez-inst')==='x'}catch(_){return true}};
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone&&!dismissed())$('inst').hidden=false});
+if(!standalone&&!dismissed()&&/iPhone|iPad|iPod/.test(navigator.userAgent)){$('instt').textContent='Dodaj na početni ekran: dodirni Podijeli, pa „Dodaj na početni ekran“.';$('instb').hidden=true;$('inst').hidden=false}
+$('instb').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true});
+$('instx').addEventListener('click',()=>{try{localStorage.setItem('ostalibez-inst','x')}catch(_){}$('inst').hidden=true});
+if(LIVE&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(LIVE){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://ostalibez.goatcounter.com/count';document.body.appendChild(g)}
+if(!q&&mine){q=mine;$('q').value=mine}
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;(q&&norm(q)!==norm(mine))?search():render()}).catch(()=>{$('upd').textContent='najave trenutno nedostupne'});
 }
 </script>
 </body>
