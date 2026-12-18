@@ -129,6 +129,9 @@ def main():
     if sada.hour < 7:
         print("Prerano, objava ide od 7:00.")
         return
+    if 12 <= sada.hour < 20:
+        print("Večernja objava ide od 20:00.")
+        return
     oznaka = f"{iso} {'jutro' if sada.hour < 12 else 'vece'}"
     if ZADNJE.exists() and ZADNJE.read_text().strip() == oznaka:
         print("Već objavljeno:", oznaka)
