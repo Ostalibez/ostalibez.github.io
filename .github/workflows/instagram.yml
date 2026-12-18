@@ -1,19 +1,17 @@
-name: Instagram objava
+name: Facebook i Instagram objava
 
 on:
   schedule:
     # Pokreće se odmah iza Viber objave (7:00 po sarajevskom vremenu). Program sam pazi da objavi samo jednom.
     - cron: "15 5,6,7 * * *"
-    # Ponedjeljkom produži važenje Instagram ključa (inače istekne za 60 dana).
-    - cron: "40 9 * * 1"
   workflow_dispatch:
     inputs:
       akcija:
-        description: "slika = samo napravi sliku i opis, objavi = objavi na Instagram, osvjezi = produži ključ"
+        description: "slika = samo napravi sliku i opis, provjeri = provjeri ključ i povezane naloge, objavi = objavi na Facebook i Instagram"
         required: true
         default: slika
         type: choice
-        options: [slika, objavi, osvjezi]
+        options: [slika, provjeri, objavi]
 
 permissions:
   contents: write
@@ -27,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      META_TOKEN: ${{ secrets.META_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,16 +37,16 @@ jobs:
           mkdir -p fonts
           curl -sfL -o fonts/Inter.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf"
           curl -sfL -o fonts/InterTight.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/intertight/InterTight%5Bwght%5D.ttf"
-      - name: Produži ključ
-        if: github.event.schedule == '40 9 * * 1' || inputs.akcija == 'osvjezi'
-        run: python scripts/instagram.py --osvjezi
+      - name: Provjeri ključ
+        if: inputs.akcija == 'provjeri'
+        run: python scripts/instagram.py --provjeri
       - name: Osvježi najave i napravi sliku
-        if: github.event.schedule != '40 9 * * 1' && inputs.akcija != 'osvjezi'
+        if: inputs.akcija != 'provjeri'
         run: |
           python scripts/update.py || true
           python scripts/instagram.py --slika
       - name: Sačuvaj sliku (GitHub Pages je objavi za minut-dva)
-        if: github.event.schedule != '40 9 * * 1' && inputs.akcija != 'osvjezi'
+        if: inputs.akcija != 'provjeri'
         run: |
           git config user.name "ostalibez-bot"
           git config user.email "ostalibez-bot@users.noreply.github.com"
@@ -57,14 +55,14 @@ jobs:
             git commit -m "Instagram slika $(TZ=Europe/Sarajevo date '+%d.%m.%Y %H:%M')"
             git pull --rebase && git push
           fi
-      - name: Objavi na Instagram
-        if: (github.event_name == 'schedule' && github.event.schedule != '40 9 * * 1') || inputs.akcija == 'objavi'
+      - name: Objavi na Facebook i Instagram
+        if: github.event_name == 'schedule' || inputs.akcija == 'objavi'
         run: python scripts/instagram.py --objavi
-      - name: Zapamti da je objavljeno
-        if: (github.event_name == 'schedule' && github.event.schedule != '40 9 * * 1') || inputs.akcija == 'objavi'
+      - name: Zapamti šta je objavljeno
+        if: always() && (github.event_name == 'schedule' || inputs.akcija == 'objavi')
         run: |
-          git add instagram_zadnje.txt
+          git add instagram_zadnje.txt 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "Instagram objava $(TZ=Europe/Sarajevo date '+%d.%m.%Y')"
+            git commit -m "Facebook i Instagram objava $(TZ=Europe/Sarajevo date '+%d.%m.%Y')"
             git pull --rebase && git push
           fi
