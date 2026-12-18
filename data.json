@@ -1,9 +1,9 @@
 {
- "azurirano": "2026-12-18 09:37",
+ "azurirano": "2026-12-18 10:59",
  "status": {
   "grijanje": {
-   "ok": true,
-   "tekst": "Toplane navode da su sve kotlovnice u funkciji.",
+   "ok": false,
+   "tekst": "Toplane imaju obavijest o radovima ili zastoju. Provjeri na njihovoj stranici.",
    "izvor": "https://www.toplanesarajevo.ba/korisnici/obavijest-o-radovima"
   },
   "plin": {
