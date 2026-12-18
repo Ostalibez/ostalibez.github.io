@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-18 03:34",
+ "azurirano": "2026-12-18 09:37",
  "status": {
   "grijanje": {
    "ok": true,
@@ -13,6 +13,31 @@
   }
  },
  "voda": [
+  {
+   "datum": "2026-12-18",
+   "objava": "18.12.2026 08:23",
+   "naslov": "Informacija o radovima na vodovodnoj mreži za dan 18.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Hadži Mustafe Penjave",
+    "Trebevićka",
+    "Smaila Šikala",
+    "Trg Sarajevske olimpijade",
+    "Paje",
+    "Gatačka",
+    "Numan paše Ćuprilića",
+    "Dr.Mustafe Denišlića",
+    "Kačanik mali",
+    "Hošin Brijeg",
+    "Majdanska",
+    "Plantaže",
+    "Evlije Čelebije",
+    "Mula Mustafe Bašeskije",
+    "Fra Grge Martića",
+    "Gradačačka"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12271"
+  },
   {
    "datum": "2026-12-18",
    "objava": "17.12.2026 15:19",
