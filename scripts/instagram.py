@@ -1,11 +1,12 @@
-"""Ostali bez: pravi dnevnu sliku s najavama i objavljuje je na Instagram (Instagram API with Instagram Login).
+"""Ostali bez: pravi dnevnu sliku s najavama i objavljuje je na Facebook stranicu i Instagram (Meta Graph API).
 
 Pokreće ga GitHub Actions (.github/workflows/instagram.yml). Treba Pillow (pip install pillow).
-Ključ čita iz tajne INSTAGRAM_TOKEN (GitHub → Settings → Secrets and variables → Actions).
+Ključ Facebook stranice čita iz tajne META_TOKEN (GitHub → Settings → Secrets and variables → Actions).
+Instagram nalog mora biti povezan s Facebook stranicom.
 
   python scripts/instagram.py --slika      napravi ig/DATUM.jpg i ispiše opis objave (ništa ne šalje)
-  python scripts/instagram.py --objavi     objavi sliku s ostalibez.github.io/ig/DATUM.jpg (jednom dnevno)
-  python scripts/instagram.py --osvjezi    produži važenje ključa (radi se jednom sedmično)
+  python scripts/instagram.py --provjeri   provjeri ključ: koja stranica i koji Instagram nalog
+  python scripts/instagram.py --objavi     objavi sliku na Facebook i Instagram (jednom dnevno za svaku mrežu)
 """
 import json
 import os
@@ -27,7 +28,7 @@ IG_DIR = ROOT / "ig"
 FONTS = ROOT / "fonts"
 TZ = ZoneInfo("Europe/Sarajevo")
 SITE = "https://ostalibez.github.io"
-API = "https://graph.instagram.com/v22.0/"
+API = "https://graph.facebook.com/v27.0/"
 DANI = ["Ponedjeljak", "Utorak", "Srijeda", "Četvrtak", "Petak", "Subota", "Nedjelja"]
 MJESECI = ["januar", "februar", "mart", "april", "maj", "juni", "juli", "august", "septembar", "oktobar", "novembar", "decembar"]
 HASHTAGOVI = "#Sarajevo #KantonSarajevo #bezvode #bezstruje #ViK #Elektroprivreda #OstaliBez"
@@ -149,16 +150,17 @@ def slika(d, sada, putanja):
     img.save(putanja, "JPEG", quality=90)
 
 
-def opis(d, sada):
+def opis(d, sada, mreza):
     tekst, _ = poruka(d, sada)
-    tekst = tekst.replace(f"Provjeri svoju ulicu: {SITE}", "Provjeri svoju ulicu: link u opisu profila")
+    if mreza == "ig":
+        tekst = tekst.replace(f"Provjeri svoju ulicu: {SITE}", "Provjeri svoju ulicu: link u opisu profila")
     return tekst + "\n\n" + HASHTAGOVI
 
 
 def zovi(putanja, polja=None, metoda="POST"):
-    token = os.environ.get("INSTAGRAM_TOKEN", "").strip()
+    token = os.environ.get("META_TOKEN", "").strip()
     if not token:
-        sys.exit("Nedostaje INSTAGRAM_TOKEN (GitHub → Settings → Secrets and variables → Actions).")
+        sys.exit("Nedostaje META_TOKEN (GitHub → Settings → Secrets and variables → Actions).")
     polja = dict(polja or {}, access_token=token)
     podaci = urllib.parse.urlencode(polja)
     if metoda == "GET":
@@ -169,7 +171,13 @@ def zovi(putanja, polja=None, metoda="POST"):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
-        sys.exit(f"Instagram {putanja} nije uspio: {e.code} {e.read().decode()[:400]}")
+        sys.exit(f"Meta {putanja} nije uspio: {e.code} {e.read().decode()[:400]}")
+
+
+def nalozi():
+    stranica = zovi("me", {"fields": "id,name,instagram_business_account{id,username}"}, "GET")
+    ig = stranica.get("instagram_business_account") or {}
+    return stranica["id"], stranica.get("name"), ig.get("id"), ig.get("username")
 
 
 def cekaj_sliku(url, minuta=8):
@@ -186,46 +194,63 @@ def cekaj_sliku(url, minuta=8):
     sys.exit(f"Slika nije postala dostupna na {url}")
 
 
+def objavljeno():
+    return set(ZADNJE.read_text().split()) if ZADNJE.exists() else set()
+
+
+def zapamti(kljuc):
+    ZADNJE.write_text(" ".join(sorted(objavljeno() | {kljuc})) + "\n")
+
+
 def main():
     a = sys.argv[1:]
     sada = datetime.now(TZ)
     d = json.loads(DATA.read_text(encoding="utf-8"))
     iso = dan_za(sada).isoformat()
     putanja = IG_DIR / f"{iso}.jpg"
-    oznaka = f"{iso} {'jutro' if sada.hour < 12 else 'vece'}"
+    oznaka = f"{iso}-{'jutro' if sada.hour < 12 else 'vece'}"
 
     if a == ["--slika"]:
         slika(d, sada, putanja)
-        print(opis(d, sada))
+        print(opis(d, sada, "ig"))
         return
-    if a == ["--osvjezi"]:
-        token = os.environ.get("INSTAGRAM_TOKEN", "").strip()
-        url = "https://graph.instagram.com/refresh_access_token?" + urllib.parse.urlencode({"grant_type": "ig_refresh_token", "access_token": token})
-        with urllib.request.urlopen(url, timeout=30) as r:
-            odg = json.loads(r.read().decode())
-        print("Ključ produžen, važi još", odg.get("expires_in", 0) // 86400, "dana.")
+    if a == ["--provjeri"]:
+        sid, ime, igid, igime = nalozi()
+        print(f"Facebook stranica: {ime} ({sid})")
+        print(f"Instagram: @{igime} ({igid})" if igid else "Instagram NIJE povezan sa stranicom.")
         return
     if a != ["--objavi"]:
         sys.exit(__doc__)
     if sada.hour < 7:
         print("Prerano, objava ide od 7:00.")
         return
-    if ZADNJE.exists() and ZADNJE.read_text().strip() == oznaka:
+    gotovo = objavljeno()
+    if {f"fb:{oznaka}", f"ig:{oznaka}"} <= gotovo:
         print("Već objavljeno:", oznaka)
         return
+    sid, _ime, igid, _igime = nalozi()
     url = f"{SITE}/ig/{iso}.jpg?v={int(time.time())}"
     cekaj_sliku(f"{SITE}/ig/{iso}.jpg")
-    kontejner = zovi("me/media", {"image_url": url, "caption": opis(d, sada)})["id"]
-    for _ in range(20):
-        status = zovi(kontejner, {"fields": "status_code"}, "GET").get("status_code")
-        if status == "FINISHED":
-            break
-        if status == "ERROR":
-            sys.exit("Instagram nije prihvatio sliku.")
-        time.sleep(5)
-    objava = zovi("me/media_publish", {"creation_id": kontejner})
-    ZADNJE.write_text(oznaka + "\n")
-    print("Objavljeno na Instagram:", objava.get("id"), oznaka)
+
+    if f"fb:{oznaka}" not in gotovo:
+        fb = zovi(f"{sid}/photos", {"url": url, "caption": opis(d, sada, "fb")})
+        zapamti(f"fb:{oznaka}")
+        print("Objavljeno na Facebook:", fb.get("post_id") or fb.get("id"))
+
+    if f"ig:{oznaka}" not in gotovo:
+        if not igid:
+            sys.exit("Instagram nije povezan s Facebook stranicom, preskačem Instagram.")
+        kontejner = zovi(f"{igid}/media", {"image_url": url, "caption": opis(d, sada, "ig")})["id"]
+        for _ in range(24):
+            status = zovi(kontejner, {"fields": "status_code"}, "GET").get("status_code")
+            if status == "FINISHED":
+                break
+            if status == "ERROR":
+                sys.exit("Instagram nije prihvatio sliku.")
+            time.sleep(5)
+        objava = zovi(f"{igid}/media_publish", {"creation_id": kontejner})
+        zapamti(f"ig:{oznaka}")
+        print("Objavljeno na Instagram:", objava.get("id"))
 
 
 if __name__ == "__main__":
