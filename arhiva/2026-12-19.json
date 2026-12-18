@@ -1,0 +1,81 @@
+{
+ "azurirano": "2026-12-19 00:08",
+ "status": {
+  "grijanje": {
+   "ok": false,
+   "tekst": "Toplane imaju obavijest o radovima ili zastoju. Provjeri na njihovoj stranici.",
+   "izvor": "https://www.toplanesarajevo.ba/korisnici/obavijest-o-radovima"
+  },
+  "plin": {
+   "ok": true,
+   "tekst": "Sarajevogas nema objavljenih najava prekida.",
+   "izvor": "https://www.sarajevogas.ba/category/vijesti/servisna-informacija/"
+  }
+ },
+ "voda": [
+  {
+   "datum": "2026-12-21",
+   "objava": "18.12.2026 15:52",
+   "naslov": "Informacija o planiranim radovima na vodovodnoj mreži za dane 19., 20. i 21.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Dr"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12276"
+  }
+ ],
+ "struja": [
+  [
+   "Novo Sarajevo",
+   "Nedima Filipovića",
+   "6, 8, 10, 12, 25, 27, 25B, 25D, 25E, 27A, 27C, 27D, 27F",
+   "2026-12-21",
+   "09:00–11:00"
+  ],
+  [
+   "Novo Sarajevo",
+   "Novopazarska",
+   "46",
+   "2026-12-22",
+   "10:00–12:00"
+  ],
+  [
+   "Novo Sarajevo",
+   "Olovska",
+   "202, 122A, 200A",
+   "2026-12-22",
+   "10:00–12:00"
+  ],
+  [
+   "Novo Sarajevo",
+   "Posavska",
+   "61, 104, 61A, 61C, 61E, 61F, 61L, 61LJ, 61NJ, 61P, 61S, 61U, 61Z, 63J, 63M, 63N, 63NJ, 63P, 63R, DO61 D, DO61O, K.61-V",
+   "2026-12-22",
+   "10:00–12:00"
+  ],
+  [
+   "Novo Sarajevo",
+   "Teočačka",
+   "23, 25, 27, 36, 45, 47-49, 51, 59, 61-63, 65-70, 72, 74, 76, 78, 80, 84, 88, 90, 92, 94, 96, 98, DO88",
+   "2026-12-22",
+   "10:00–12:00"
+  ],
+  [
+   "Novo Sarajevo",
+   "Triglavska",
+   "51, 53, 55, 78, 80, 82, 86, 88, 90, 92, 94, 96, 82A, DO53, DO78, DO80, DO88, DO96, PP88, PP92",
+   "2026-12-22",
+   "10:00–12:00"
+  ],
+  [
+   "Novo Sarajevo",
+   "Šanac",
+   "36, 40, 42, 44, 46, 63, 70, 74, 89, 97, 99, 105, 109, 111, 117, 117A, 72C",
+   "2026-12-22",
+   "10:00–12:00"
+  ]
+ ],
+ "struja_izvor": "https://www.epbih.ba/stranica/servisne-informacije",
+ "sponzor": null,
+ "greske": []
+}
