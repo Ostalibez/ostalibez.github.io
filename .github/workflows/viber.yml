@@ -2,8 +2,9 @@ name: Viber objava
 
 on:
   schedule:
-    # 7:00 po sarajevskom vremenu: 06:00 UTC zimi, 05:00 UTC ljeti. Program sam pazi da objavi samo jednom.
+    # 7:00 (za danas) i 20:00 (za sutra) po sarajevskom vremenu. Program sam pazi da objavi samo jednom.
     - cron: "5 5,6,7 * * *"
+    - cron: "5 18,19,20 * * *"
   workflow_dispatch:
     inputs:
       akcija:
