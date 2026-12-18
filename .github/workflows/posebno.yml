@@ -1,0 +1,52 @@
+name: Posebna objava
+
+on:
+  workflow_dispatch:
+    inputs:
+      akcija:
+        description: "slike = samo napravi slike, uvod = objavi uvodni post (ko smo i šta radimo), story = objavi story"
+        required: true
+        default: slike
+        type: choice
+        options: [slike, uvod, story]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: osvjezi
+  cancel-in-progress: false
+
+jobs:
+  posebno:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      META_TOKEN: ${{ secrets.META_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pripremi Pillow i font Inter
+        run: |
+          pip install pillow==11.3.0
+          mkdir -p fonts
+          curl -sfL -o fonts/Inter.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf"
+          curl -sfL -o fonts/InterTight.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/intertight/InterTight%5Bwght%5D.ttf"
+      - name: Napravi slike i sačuvaj ih (GitHub Pages ih objavi za minut-dva)
+        run: |
+          python scripts/posebno.py --slike
+          git config user.name "ostalibez-bot"
+          git config user.email "ostalibez-bot@users.noreply.github.com"
+          git add ig/posebno
+          if ! git diff --cached --quiet; then
+            git commit -m "Posebne slike $(TZ=Europe/Sarajevo date '+%d.%m.%Y %H:%M')"
+            git pull --rebase && git push
+          fi
+      - name: Objavi uvodni post
+        if: inputs.akcija == 'uvod'
+        run: python scripts/posebno.py --uvod
+      - name: Objavi story
+        if: inputs.akcija == 'story'
+        run: python scripts/posebno.py --story
