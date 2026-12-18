@@ -157,8 +157,11 @@ def opis(d, sada, mreza):
     return tekst + "\n\n" + HASHTAGOVI
 
 
-def zovi(putanja, polja=None, metoda="POST"):
-    token = os.environ.get("META_TOKEN", "").strip()
+TOKEN = {"v": None}
+
+
+def zovi(putanja, polja=None, metoda="POST", tiho=False):
+    token = TOKEN["v"] or os.environ.get("META_TOKEN", "").strip()
     if not token:
         sys.exit("Nedostaje META_TOKEN (GitHub → Settings → Secrets and variables → Actions).")
     polja = dict(polja or {}, access_token=token)
@@ -171,11 +174,22 @@ def zovi(putanja, polja=None, metoda="POST"):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
+        if tiho:
+            return None
         sys.exit(f"Meta {putanja} nije uspio: {e.code} {e.read().decode()[:400]}")
 
 
 def nalozi():
-    stranica = zovi("me", {"fields": "id,name,instagram_business_account{id,username}"}, "GET")
+    """Radi s ključem stranice, a i s ličnim ključem (tada uzme ključ stranice "Ostali bez")."""
+    polja = "id,name,instagram_business_account{id,username}"
+    stranica = zovi("me", {"fields": polja}, "GET", tiho=True)
+    if stranica is None:
+        stranice = zovi("me/accounts", {"fields": polja + ",access_token"}, "GET").get("data", [])
+        stranica = next((x for x in stranice if "ostali bez" in x.get("name", "").lower()), None)
+        if not stranica:
+            sys.exit("Ključ nema pristup Facebook stranici \"Ostali bez\".")
+        TOKEN["v"] = stranica["access_token"]
+        print("Napomena: META_TOKEN je lični ključ; za trajni rad upišite ključ stranice.")
     ig = stranica.get("instagram_business_account") or {}
     return stranica["id"], stranica.get("name"), ig.get("id"), ig.get("username")
 
