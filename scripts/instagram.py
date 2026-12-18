@@ -238,6 +238,9 @@ def main():
     if sada.hour < 7:
         print("Prerano, objava ide od 7:00.")
         return
+    if 12 <= sada.hour < 20:
+        print("Večernja objava ide od 20:00.")
+        return
     gotovo = objavljeno()
     if {f"fb:{oznaka}", f"ig:{oznaka}"} <= gotovo:
         print("Već objavljeno:", oznaka)
