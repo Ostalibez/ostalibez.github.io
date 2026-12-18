@@ -38,9 +38,12 @@
 {"@type":"Question","name":"Da li je Ostali bez zvanični servis?","acceptedAnswer":{"@type":"Answer","text":"Ne. Ostali bez je nezavisan servis koji prikazuje javne najave ViK-a, Elektroprivrede BiH, Toplana i Sarajevogasa, uz link na originalnu objavu."}}
 ]}]}
 </script>
+<script>try{var t=localStorage.getItem("ostalibez-tema");if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--night:#0a1226;--night2:#111c38;--line-n:#22305a;--sig:#ffd400;--water:#3d9bff;--alert:#ff4d3d;--bg:light-dark(#ffffff,#0d1530);--ink:light-dark(#0a1226,#e9eefb);--soft:light-dark(#566079,#9aa6c4);--line:light-dark(#e4e7ef,#24305a);--panel:light-dark(#f4f6fb,#121c3a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--night:#0a1226;--night2:#111c38;--line-n:#22305a;--sig:#ffd400;--water:#3d9bff;--alert:#ff4d3d;--bg:#ffffff;--ink:#0a1226;--soft:#566079;--line:#e4e7ef;--panel:#f4f6fb;--nbg:#ffffff;--nbg2:#f4f6fb;--nline:#e4e7ef;--nink:#0a1226;--nsoft:#4b5672;--nsoft2:#5d6782;--nglass:#0a12260a;--nglass2:#0a122626;--board:#ffffff;--brow:#eef0f5;--gold:#8a6a00;--hglow:#e3ebff;--foot:#f4f6fb;--shadow:#0a122618;--grij:#d2541f;--plin:#0f8a6a}
+:root[data-tema=dark]{color-scheme:dark;--bg:#0d1530;--ink:#e9eefb;--soft:#9aa6c4;--line:#24305a;--panel:#121c3a;--nbg:#0a1226;--nbg2:#111c38;--nline:#22305a;--nink:#ffffff;--nsoft:#b9c4e0;--nsoft2:#8f9bbd;--nglass:#ffffff0d;--nglass2:#ffffff26;--board:#060c1c;--brow:#16213f;--gold:#ffd400;--hglow:#1d3a8a;--foot:#060c1c;--shadow:#0008;--grij:#ff8a5c;--plin:#7ee0b8}
+@media (prefers-color-scheme:dark){:root:not([data-tema=light]){color-scheme:dark;--bg:#0d1530;--ink:#e9eefb;--soft:#9aa6c4;--line:#24305a;--panel:#121c3a;--nbg:#0a1226;--nbg2:#111c38;--nline:#22305a;--nink:#ffffff;--nsoft:#b9c4e0;--nsoft2:#8f9bbd;--nglass:#ffffff0d;--nglass2:#ffffff26;--board:#060c1c;--brow:#16213f;--gold:#ffd400;--hglow:#1d3a8a;--foot:#060c1c;--shadow:#0008;--grij:#ff8a5c;--plin:#7ee0b8}}
+:root[data-tema=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;font-feature-settings:"tnum" 1,"cv11" 1}
@@ -65,76 +68,86 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   <symbol id="i-trazi" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
   <symbol id="i-dijeli" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></symbol>
   <symbol id="i-kuca" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-sunce" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+  <symbol id="i-mjesec" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-sat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
 </svg>
 
 <style>
-nav{position:sticky;top:0;z-index:9;background:var(--night);color:#fff;border-bottom:1px solid var(--line-n)}
+nav{position:sticky;top:0;z-index:9;background:var(--nbg);color:var(--nink);border-bottom:1px solid var(--nline)}
 nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
 .logo{display:flex;align-items:center;gap:10px;font:800 21px "Inter Tight",sans-serif;text-decoration:none;letter-spacing:-.02em}
 .mark{width:34px;height:34px;border-radius:9px;background:var(--sig);color:var(--night);display:grid;place-items:center}
 .mark svg{width:20px;height:20px;stroke-width:2.2}
-nav .links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px;color:#c6cfe6}
+nav .links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px;color:var(--nsoft)}
 nav .links a{text-decoration:none}
-nav .links a:hover{color:#fff}
+nav .links a:hover{color:var(--nink)}
 .cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--sig);color:var(--night);font:700 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.tema{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--nline);background:var(--nglass);color:var(--nink);display:grid;place-items:center;cursor:pointer}
+.tema:hover{border-color:var(--sig);color:var(--gold)}
+.tema .ic{width:22px;height:22px}
+.tema .sv{display:none}
+:root[data-tema=dark] .tema .sv{display:block}:root[data-tema=dark] .tema .mv{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-tema=light]) .tema .sv{display:block}:root:not([data-tema=light]) .tema .mv{display:none}}
 @media(max-width:820px){nav .links{display:none}nav .cta{margin-left:auto}}
+@media(max-width:420px){nav .wrap{gap:10px}nav .cta{padding:0 12px;font-size:14px}.logo{font-size:19px}}
 </style>
 <nav aria-label="Glavna navigacija">
   <div class="wrap">
     <a class="logo" href="#top"><span class="mark"><svg class="ic"><use href="#i-voda"/></svg></span>Ostali bez</a>
-    <div class="links"><a href="#voda">Voda</a><a href="#struja">Struja</a><a href="#kako">Kako radi</a><a href="#pitanja">Pitanja</a><a href="#oglasavanje">Oglašavanje</a></div>
+    <div class="links"><a href="#voda">Voda</a><a href="#struja">Struja</a><a href="#kako">Kako radi</a><a href="#prijave">Prijavi kvar</a><a href="#pitanja">Pitanja</a><a href="#oglasavanje">Oglašavanje</a></div>
     <a class="cta" href="https://invite.viber.com/?g2=AQABzJFgw37IZVehlhJE4lZyPgTrp8IJGab4Dc2HZgIVJnzn%2BHFh%2F5iW5XHlk3UN">Prati na Viberu</a>
+    <button class="tema" id="tema" type="button" aria-label="Promijeni na tamnu temu" title="Svijetla ili tamna tema"><svg class="ic mv"><use href="#i-mjesec"/></svg><svg class="ic sv"><use href="#i-sunce"/></svg></button>
   </div>
 </nav>
 
 <style>
-.hero{background:var(--night);color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 85% -10%,#1d3a8a 0%,transparent 70%);pointer-events:none}
+.hero{background:var(--nbg);color:var(--nink);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 85% -10%,var(--hglow) 0%,transparent 70%);pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--sig);margin-bottom:18px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--gold);margin-bottom:18px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 4px #ffd40033}
 .hero h1{font-size:clamp(36px,5vw,58px);font-weight:800}
-.hero .lead{color:#b9c4e0;font-size:18px;max-width:46ch}
-.search{display:flex;align-items:center;gap:6px;margin-top:26px;background:#fff;border-radius:14px;padding:6px 6px 6px 16px;max-width:560px;box-shadow:0 14px 40px #0006}
+.hero .lead{color:var(--nsoft);font-size:18px;max-width:46ch}
+.search{display:flex;align-items:center;gap:6px;margin-top:26px;background:#fff;border:1px solid var(--nline);border-radius:14px;padding:6px 6px 6px 16px;max-width:560px;box-shadow:0 14px 40px var(--shadow)}
 .search .ic{color:#7a849e}
 .search input{flex:1;border:0;outline:0;font:500 17px Inter,sans-serif;padding:12px 8px;min-height:50px;color:#0a1226;background:transparent}
 .search button{border:0;border-radius:10px;background:var(--sig);color:var(--night);font:700 16px Inter,sans-serif;padding:0 22px;min-height:50px;cursor:pointer}
-.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px;color:#8f9bbd}
-.sugg button{background:#ffffff10;border:1px solid #ffffff22;color:#dfe5f5;border-radius:999px;padding:6px 12px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:36px}
-.res{margin-top:18px;max-width:560px;border-radius:14px;padding:16px 18px;display:none;background:#ffffff0d;border:1px solid #ffffff1f}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px;color:var(--nsoft2)}
+.sugg button{background:var(--nglass);border:1px solid var(--nglass2);color:var(--nink);border-radius:999px;padding:6px 12px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:36px}
+.res{margin-top:18px;max-width:560px;border-radius:14px;padding:16px 18px;display:none;background:var(--nglass);border:1px solid var(--nglass2)}
 .res.show{display:block}
 .res.hit{border-color:var(--sig);background:#ffd4000f}
-.res b{color:var(--sig)}
+.res b{color:var(--gold)}
 .res ul{margin:8px 0 12px;padding-left:18px}
 .sharebar{display:flex;flex-wrap:wrap;gap:8px}
-.sharebar a,.sharebar button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid #ffffff2a;background:#ffffff0c;color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.sharebar a,.sharebar button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--nglass2);background:var(--nglass);color:var(--nink);font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
 .sharebar .ic{width:18px;height:18px}
-.mine{margin-top:18px;max-width:560px;border-radius:14px;padding:14px 16px;background:#ffffff0d;border:1px solid #ffffff1f;display:flex;gap:12px;align-items:flex-start}
+.mine{margin-top:18px;max-width:560px;border-radius:14px;padding:14px 16px;background:var(--nglass);border:1px solid var(--nglass2);display:flex;gap:12px;align-items:flex-start}
 .mine[hidden],.inst[hidden]{display:none}
 .mine.alert{background:#ffd40014;border-color:var(--sig)}
-.mine .ic{width:22px;height:22px;color:var(--sig);margin-top:2px}
-.mine b{color:#fff}.mine p{margin:2px 0 0;color:#c6cfe6;font-size:15px}
-.mine button,.res .save{background:none;border:0;color:var(--sig);font:600 14px Inter,sans-serif;padding:6px 0;cursor:pointer;text-decoration:underline;min-height:32px}
-.inst{margin-top:14px;max-width:560px;display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px dashed #ffffff33;border-radius:14px;padding:12px 14px;font-size:14px;color:#c6cfe6}
-.inst button{border:0;border-radius:9px;background:#ffffff1a;color:#fff;font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;cursor:pointer;flex:none}
+.mine .ic{width:22px;height:22px;color:var(--gold);margin-top:2px}
+.mine b{color:var(--nink)}.mine p{margin:2px 0 0;color:var(--nsoft);font-size:15px}
+.mine button,.res .save{background:none;border:0;color:var(--gold);font:600 14px Inter,sans-serif;padding:6px 0;cursor:pointer;text-decoration:underline;min-height:32px}
+.inst{margin-top:14px;max-width:560px;display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px dashed var(--nglass2);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--nsoft)}
+.inst button{border:0;border-radius:9px;background:var(--nglass2);color:var(--nink);font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;cursor:pointer;flex:none}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
-.board{background:#060c1c;border:1px solid var(--line-n);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px #0008}
-.board-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line-n);font-size:14px;color:#8f9bbd}
-.board-h strong{color:#fff;font:700 16px "Inter Tight",sans-serif}
-.live{display:inline-flex;align-items:center;gap:6px;color:var(--sig);font-weight:600}
-.brow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid #16213f}
+.board{background:var(--board);border:1px solid var(--nline);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px var(--shadow)}
+.board-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--nline);font-size:14px;color:var(--nsoft2)}
+.board-h strong{color:var(--nink);font:700 16px "Inter Tight",sans-serif}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:600}
+.brow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--brow)}
 .brow:last-child{border-bottom:0}
 .bi{width:36px;height:36px;border-radius:9px;display:grid;place-items:center}
-.bi.voda{background:#3d9bff1f;color:var(--water)}.bi.struja{background:#ffd4001f;color:var(--sig)}
-.bn{font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bs{font-size:13px;color:#8090b6}
-.bt{font:700 15px "Inter Tight",sans-serif;color:var(--sig);text-align:right;white-space:nowrap}
-.bt small{display:block;font:500 12px Inter,sans-serif;color:#8090b6}
-.board-f{padding:12px 18px;font-size:13px;color:#8090b6;border-top:1px solid var(--line-n);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.board-f a{color:#dfe5f5}
+.bi.voda{background:#3d9bff1f;color:var(--water)}.bi.struja{background:#ffd40026;color:var(--gold)}
+.bn{font-weight:600;color:var(--nink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bs{font-size:13px;color:var(--nsoft2)}
+.bt{font:700 15px "Inter Tight",sans-serif;color:var(--gold);text-align:right;white-space:nowrap}
+.bt small{display:block;font:500 12px Inter,sans-serif;color:var(--nsoft2)}
+.board-f{padding:12px 18px;font-size:13px;color:var(--nsoft2);border-top:1px solid var(--nline);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.board-f a{color:var(--nink)}
 @media(max-width:600px){.brow:nth-child(n+5){display:none}.brow{padding:10px 14px;grid-template-columns:34px minmax(0,1fr) auto}.bi{width:32px;height:32px}.board-h{padding:12px 14px}.hero h1{font-size:34px}.hero .lead{font-size:16px}}
 </style>
 <header class="hero band" id="top">
@@ -162,15 +175,15 @@ nav .links a:hover{color:#fff}
 </header>
 
 <style>
-.stats{background:var(--night2);color:#fff;border-top:1px solid var(--line-n)}
+.stats{background:var(--nbg2);color:var(--nink);border-top:1px solid var(--nline);border-bottom:1px solid var(--nline)}
 .stats .band{padding-block:22px}
 .stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-.st{display:flex;gap:14px;align-items:flex-start;padding:6px 20px;border-left:1px solid var(--line-n)}
+.st{display:flex;gap:14px;align-items:flex-start;padding:6px 20px;border-left:1px solid var(--nline)}
 .st:first-child{border-left:0;padding-left:0}
 .st .ic{width:28px;height:28px;margin-top:2px}
 .st .n{font:800 28px/1 "Inter Tight",sans-serif}
-.st .l{font-size:14px;color:#9aa6c4}
-.s-voda{color:var(--water)}.s-struja{color:var(--sig)}.s-grij{color:#ff8a5c}.s-plin{color:#7ee0b8}
+.st .l{font-size:14px;color:var(--nsoft)}
+.s-voda{color:var(--water)}.s-struja{color:var(--gold)}.s-grij{color:var(--grij)}.s-plin{color:var(--plin)}
 @media(max-width:820px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.st:nth-child(3){border-left:0;padding-left:0}}
 </style>
 <section class="stats" aria-label="Pregled po uslugama">
@@ -183,14 +196,31 @@ nav .links a:hover{color:#fff}
 </section>
 
 <style>
-.sponsor{border-bottom:1px solid var(--line)}
-.sponsor .band{padding-block:16px}
-.sponsor .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;font-size:15px}
-.tag{font-size:12px;font-weight:700;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin-right:10px}
-.sponsor a{font-weight:600}
+.sponsor{background:var(--panel);border-bottom:1px solid var(--line)}
+.sponsor .band{padding-block:clamp(20px,3vw,32px)}
+.sp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 22px;align-items:center;background:var(--bg);border:1px solid var(--line);border-left:6px solid var(--sig);border-radius:16px;padding:clamp(16px,2.4vw,24px) clamp(16px,2.6vw,28px)}
+.sp-logo{width:64px;height:64px;border-radius:14px;background:var(--sig);color:#0a1226;display:grid;place-items:center;font:800 26px "Inter Tight",sans-serif;overflow:hidden}
+.sp-logo img{width:100%;height:100%;object-fit:cover}
+.sp-logo .ic{width:32px;height:32px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.sp-ime{display:block;font:800 clamp(21px,2.4vw,26px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.015em}
+.sp-txt{margin:4px 0 0;font-size:clamp(16px,1.6vw,18px);color:var(--ink);max-width:70ch}
+.sp-akc{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.sp-akc a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:11px;font:700 16px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.sp-akc .glavno{background:var(--sig);color:#0a1226}
+.sp-akc .sporedno{border:1px solid var(--line);color:var(--ink)}
+@media(max-width:760px){.sp{grid-template-columns:auto minmax(0,1fr)}.sp-logo{width:52px;height:52px;font-size:22px}.sp-akc{grid-column:1/-1;justify-content:stretch}.sp-akc a{flex:1}}
 </style>
+
+
 <aside class="sponsor" aria-label="Sponzor">
-  <div class="band"><div class="wrap"><span><span class="tag">Sponzor</span><span id="spt">Ovo mjesto je slobodno: vaš oglas vide ljudi kojima baš danas treba vodoinstalater, bojler ili agregat.</span></span><a href="#oglasavanje">Postanite sponzor</a></div></div>
+  <div class="band"><div class="wrap">
+    <div class="sp" id="sp">
+      <div class="sp-logo" id="spLogo"><svg class="ic"><use href="#i-kuca"/></svg></div>
+      <div><span class="tag">Sponzor</span><b class="sp-ime" id="spIme">Ovdje može biti vaša firma</b><p class="sp-txt" id="spt">Vaš oglas vide ljudi kojima baš danas treba vodoinstalater, električar, bojler ili agregat.</p></div>
+      <div class="sp-akc" id="spAkc"><a class="glavno" href="#oglasavanje">Postanite sponzor</a></div>
+    </div>
+  </div></div>
 </aside>
 
 <style>
@@ -201,8 +231,8 @@ nav .links a:hover{color:#fff}
 .ttl .ic{width:26px;height:26px}
 .ttl h2{margin:0}
 .bi.voda{background:#3d9bff1f;color:var(--water)}.bi.struja{background:#ffd40026;color:#b38f00}
-:root[data-theme=dark] .bi.struja{color:var(--sig)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bi.struja{color:var(--sig)}}
+:root[data-tema=dark] .bi.struja{color:var(--sig)}
+@media (prefers-color-scheme:dark){:root:not([data-tema=light]) .bi.struja{color:var(--sig)}}
 .vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .vcard{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
 .vmeta{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin-bottom:8px}
@@ -225,7 +255,12 @@ nav .links a:hover{color:#fff}
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .filter button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:0 14px;min-height:40px;font:600 14px Inter,sans-serif;cursor:pointer}
 .filter button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
-:root[data-theme=dark] .filter button[aria-pressed=true]{background:var(--sig);color:#0a1226;border-color:var(--sig)}
+.filter .br{font-weight:500;opacity:.7;margin-left:2px}
+.filter button.nula{color:var(--soft);border-style:dashed}
+.filter button.nula[aria-pressed=true]{color:#fff}
+.stack tr.prazno td{display:block;color:var(--ink);font-size:15px}
+:root[data-tema=dark] .filter button[aria-pressed=true]{background:var(--sig);color:#0a1226;border-color:var(--sig)}
+@media (prefers-color-scheme:dark){:root:not([data-tema=light]) .filter button[aria-pressed=true]{background:var(--sig);color:#0a1226;border-color:var(--sig)}}
 .tbl{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -237,6 +272,7 @@ td.t{white-space:nowrap;font-weight:700}
 td:nth-child(3){max-width:340px}
 td .s{font-size:13px;color:var(--soft)}
 .more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;min-height:48px;cursor:pointer}
+.more[hidden]{display:none}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{border:0;padding:0;font-size:14px;color:var(--soft)}.stack td:first-child{grid-column:1;font-size:16px;color:var(--ink)}.stack td:nth-child(2){display:none}.stack td:nth-child(3){grid-column:1}.stack td:nth-child(3)::before{content:attr(data-o) ' · '}.stack td:nth-child(3){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.stack td.t{grid-column:2;grid-row:1/span 3;text-align:right;color:var(--ink);font-size:15px}.stack tr.hit{background:#ffd4001f}.stack tr.hit td{background:none}}
 </style>
 <section class="band" id="struja">
@@ -249,10 +285,165 @@ td .s{font-size:13px;color:var(--soft)}
 </section>
 
 <style>
+#prijave{border-bottom:1px solid var(--line)}
+.bi.grijanje{background:#ff8a5c1f}.bi.plin{background:#7ee0b81f}
+.pr-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.pr-h p{margin:.3em 0 0;color:var(--soft);max-width:620px}
+.pr-btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;background:var(--alert);color:#fff;font:700 16px Inter,sans-serif;min-height:48px;padding:0 20px;cursor:pointer}
+.pr-btn .ic{width:20px;height:20px}
+.pr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.pr .bi{width:44px;height:44px}
+.pr b{display:block;font:700 17px/1.3 "Inter Tight",sans-serif}
+.pr .m{font-size:14px;color:var(--soft)}
+.pr .cnt{text-align:right}
+.pr .cnt strong{display:block;font:800 26px/1 "Inter Tight",sans-serif}
+.pr .cnt span{font-size:13px;color:var(--soft)}
+.pr.vise{border-color:var(--alert);box-shadow:inset 4px 0 0 var(--alert)}
+.nep{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--alert);border:1px solid var(--alert);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.pr-nap{font-size:14px;color:var(--soft);margin-top:16px}
+.pr-prazno{padding:20px;border:1px dashed var(--line);border-radius:16px;color:var(--soft)}
+.res-pr{margin-top:12px;font-size:15px;color:var(--nsoft)}
+.res-pr button{border:0;background:none;color:var(--gold);font:600 15px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+dialog.pd{border:0;border-radius:20px;padding:0;width:min(520px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 30px 80px #0009}
+dialog.pd::backdrop{background:#0a1226b3}
+.pd form{padding:24px}
+.pd h3{margin:0 0 4px;font:800 24px "Inter Tight",sans-serif}
+.pd .sub{margin:0 0 18px;color:var(--soft);font-size:15px}
+.pd label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.usl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.usl input{position:absolute;opacity:0}
+.usl label{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:14px;font-weight:600;cursor:pointer;background:var(--panel)}
+.usl label .ic{width:24px;height:24px}
+.usl input:checked+label{border-color:var(--sig);background:#ffd4002b}
+.usl input:focus-visible+label{outline:3px solid var(--sig);outline-offset:2px}
+.pd input[type=text],.pd select{width:100%;box-sizing:border-box;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:0 12px}
+.pd .red{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pd .akc{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.pd .akc button{min-height:46px;border-radius:11px;padding:0 18px;font:700 15px Inter,sans-serif;cursor:pointer}
+.pd .akc .ok{border:0;background:var(--sig);color:#0a1226}
+.pd .akc .ne{border:1px solid var(--line);background:none;color:var(--ink)}
+.pd .fine{font-size:13px;color:var(--soft);margin-top:14px}
+.pd .hvala{padding:28px 24px;text-align:center}
+@media(max-width:760px){.pr-grid{grid-template-columns:minmax(0,1fr)}.pr{grid-template-columns:40px minmax(0,1fr) auto;padding:14px}.pr .bi{width:40px;height:40px}}
+</style>
+<section class="band" id="prijave">
+  <div class="wrap">
+    <div class="pr-h">
+      <div>
+        <div class="ttl"><span class="bi" style="background:#ff4d3d22;color:var(--alert)"><svg class="ic"><use href="#i-sat"/></svg></span><h2>Prijave građana</h2></div>
+        <p>Nestalo je vode ili struje, a nema najave? Prijavi u 10 sekundi, da i komšije znaju. Prijave nisu zvanične i ne provjeravamo ih.</p>
+      </div>
+      <button class="pr-btn" type="button" id="prOtvori"><svg class="ic"><use href="#i-struja"/></svg>Prijavi kvar</button>
+    </div>
+    <div class="pr-grid" id="prLista"></div>
+    <p class="pr-nap">Prijave se brišu nakon 12 sati. Kvar obavezno prijavi i dežurnoj službi ViK-a, Elektroprivrede, Toplana ili Sarajevogasa.</p>
+  </div>
+</section>
+
+<dialog class="pd" id="prDlg" aria-labelledby="prNaslov">
+  <form method="dialog" id="prForma">
+    <h3 id="prNaslov">Prijavi kvar</h3>
+    <p class="sub">Bez imena i broja telefona. Prijava se odmah vidi na stranici.</p>
+    <label class="l" id="uslL">Šta je nestalo?</label>
+    <div class="usl" role="radiogroup" aria-labelledby="uslL">
+      <input type="radio" name="u" id="u1" value="voda" checked><label for="u1"><svg class="ic s-voda"><use href="#i-voda"/></svg>Voda</label>
+      <input type="radio" name="u" id="u2" value="struja"><label for="u2"><svg class="ic s-struja"><use href="#i-struja"/></svg>Struja</label>
+      <input type="radio" name="u" id="u3" value="grijanje"><label for="u3"><svg class="ic s-grij"><use href="#i-grijanje"/></svg>Grijanje</label>
+      <input type="radio" name="u" id="u4" value="plin"><label for="u4"><svg class="ic s-plin"><use href="#i-plin"/></svg>Plin</label>
+    </div>
+    <label class="l" for="prUl">Ulica</label>
+    <input type="text" id="prUl" placeholder="npr. Zagrebačka" required>
+    <div class="red">
+      <div><label class="l" for="prOp">Općina</label>
+        <select id="prOp"><option>Centar</option><option>Stari Grad</option><option selected>Novo Sarajevo</option><option>Novi Grad</option><option>Ilidža</option><option>Vogošća</option><option>Hadžići</option><option>Ilijaš</option><option>Trnovo</option></select></div>
+      <div><label class="l" for="prOd">Od kada?</label>
+        <select id="prOd"><option>Upravo sada</option><option>Prije sat vremena</option><option>Od jutros</option><option>Od sinoć</option></select></div>
+    </div>
+    <p class="fine">Lažne prijave brišemo. Slanjem potvrđuješ da je prijava tačna koliko znaš.</p>
+    <div class="akc"><button class="ne" value="cancel" type="submit" formnovalidate>Odustani</button><button class="ok" value="ok" type="submit">Pošalji prijavu</button></div>
+  </form>
+</dialog>
+
+<script>
+(function(){
+  // Prijave građana: šalju se u Google formu, čitaju iz objavljene Google tabele (CSV).
+  const FORMA='https://docs.google.com/forms/d/e/1FAIpQLSdvhBBe8mw5K4hQsMXN9DWkIyIGmVfOyzcY7io11djriVJjKQ/formResponse';
+  const POLJA={u:'entry.1616723912',ulica:'entry.546460272',op:'entry.1242588553',od:'entry.1811144830'};
+  const CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vS-7Li8nUMnEskpd9vIkw5vAm8btQlUDnUsJTJ_kAW3IUYgTFHzMb6W1pNUn0zXmchzIUtSVwyZNZFM/pub?gid=421663306&single=true&output=csv';  // link objavljene tabele (Publish to web, CSV)
+  const SATI=12;
+  const IME={voda:'Voda',struja:'Struja',grijanje:'Grijanje',plin:'Plin'};
+  const BOJA={voda:'s-voda',struja:'s-struja',grijanje:'s-grij',plin:'s-plin'};
+  const lista=document.getElementById('prLista');
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const norm=s=>String(s).toLowerCase().replace(/đ/g,'dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+  const lijepo=s=>String(s).trim().replace(/\s+/g,' ').slice(0,60);
+  let redovi=[];      // {t:ms, u, ulica, op}
+  const moje=[];      // prijave poslane s ovog uređaja dok ih tabela još ne pokaže
+  // Google vraća vrijeme kao "12/18/2026 13:45:10" u vremenu Sarajeva
+  function vrijeme(s){
+    const m=String(s).match(/^(\d+)\/(\d+)\/(\d{4}) (\d+):(\d+):(\d+)/);if(!m)return NaN;
+    const utc=Date.UTC(+m[3],+m[1]-1,+m[2],+m[4],+m[5],+m[6]);
+    const tz=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Sarajevo',timeZoneName:'shortOffset'}).formatToParts(new Date(utc)).find(x=>x.type==='timeZoneName').value;
+    const off=(tz.match(/GMT([+-]\d+)/)||[0,'+1'])[1];
+    return utc-(+off)*3600e3;
+  }
+  function csv(txt){
+    const out=[];let row=[],f='',q=false;
+    for(let i=0;i<txt.length;i++){const c=txt[i];
+      if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+      else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);out.push(row);row=[];f=''}else if(c!=='\r')f+=c}
+    if(f||row.length){row.push(f);out.push(row)}
+    return out;
+  }
+  const prije=ms=>{const m=Math.max(0,Math.round((Date.now()-ms)/6e4));return m<1?'upravo':m<60?`prije ${m} min`:`prije ${Math.round(m/60)} h`};
+  function crtaj(){
+    const sad=Date.now(),granica=sad-SATI*3600e3,g={};
+    for(const r of [...redovi,...moje]){
+      if(!(r.t>granica)||!IME[r.u]||!r.ulica)continue;
+      const k=r.u+'|'+norm(r.ulica);
+      const x=g[k]||(g[k]={u:r.u,ulica:r.ulica,op:r.op,n:0,t:0});
+      x.n++;if(r.t>x.t){x.t=r.t;x.op=r.op||x.op}
+    }
+    const sve=Object.values(g).sort((a,b)=>b.n-a.n||b.t-a.t).slice(0,12);
+    if(!sve.length){lista.innerHTML='<div class="pr-prazno">Trenutno nema prijava građana. Ako je kod tebe nestalo vode ili struje, a nema najave, prijavi prvi.</div>';return}
+    lista.innerHTML=sve.map(p=>`<div class="pr${p.n>1?' vise':''}"><span class="bi ${p.u}"><svg class="ic ${BOJA[p.u]}"><use href="#i-${p.u}"/></svg></span><div><b>${esc(p.ulica)}<span class="nep">nepotvrđeno</span></b><div class="m">${IME[p.u]}${p.op?' · '+esc(p.op):''} · zadnja ${prije(p.t)}</div></div><div class="cnt"><strong>${p.n}</strong><span>${p.n===1?'prijava':'prijave'}</span></div></div>`).join('');
+  }
+  function ucitaj(){
+    if(!CSV){crtaj();return}
+    fetch(CSV+(CSV.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+      redovi=csv(t).slice(1).map(c=>({t:vrijeme(c[0]),u:norm(c[1]),ulica:lijepo(c[2]||''),op:lijepo(c[3]||'')}));
+      crtaj();
+    }).catch(()=>crtaj());
+  }
+  ucitaj();setInterval(ucitaj,5*60e3);
+  const dlg=document.getElementById('prDlg');
+  document.getElementById('prOtvori').onclick=()=>dlg.showModal();
+  document.addEventListener('click',e=>{if(e.target.closest('.res-pr button'))dlg.showModal()});
+  dlg.addEventListener('close',()=>{
+    if(dlg.returnValue!=='ok')return;
+    const u=document.querySelector('input[name=u]:checked').value, ulica=lijepo(document.getElementById('prUl').value), op=document.getElementById('prOp').value, od=document.getElementById('prOd').value;
+    if(ulica.length<3)return;
+    try{const zadnja=+localStorage.getItem('ostalibez-prijava')||0;if(Date.now()-zadnja<60e3){alertTxt('Prijavu možeš poslati jednom u minuti.');return}localStorage.setItem('ostalibez-prijava',Date.now())}catch(_){}
+    const body=new URLSearchParams({[POLJA.u]:u,[POLJA.ulica]:ulica,[POLJA.op]:op,[POLJA.od]:od});
+    fetch(FORMA,{method:'POST',mode:'no-cors',body}).catch(()=>{});
+    moje.push({t:Date.now(),u,ulica,op});crtaj();
+    alertTxt('Hvala! Prijava je poslana i vidi se na listi.');
+    document.getElementById('prForma').reset();
+  });
+  function alertTxt(t){let n=document.getElementById('prPoruka');if(!n){n=document.createElement('p');n.id='prPoruka';n.className='pr-nap';n.setAttribute('role','status');lista.after(n)}n.textContent=t}
+  // link ispod rezultata pretrage
+  const res=document.getElementById('res');
+  new MutationObserver(()=>{if(res.textContent.trim()&&!res.querySelector('.res-pr')){const d=document.createElement('div');d.className='res-pr';d.innerHTML='Nestalo je, a nema najave? <button type="button">Prijavi kvar</button>';res.appendChild(d)}}).observe(res,{childList:true,subtree:true});
+})();
+</script>
+
+<style>
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:8px}
 .steps h3{display:flex;gap:10px;align-items:center}
 .steps .num{width:30px;height:30px;border-radius:8px;background:var(--night);color:var(--sig);display:grid;place-items:center;font:800 15px "Inter Tight",sans-serif;flex:none}
-:root[data-theme=dark] .steps .num{background:var(--sig);color:#0a1226}
+:root[data-tema=dark] .steps .num{background:var(--sig);color:#0a1226}
+@media (prefers-color-scheme:dark){:root:not([data-tema=light]) .steps .num{background:var(--sig);color:#0a1226}}
 .steps p{color:var(--soft)}
 .srcs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .srcs a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600;text-decoration:none}
@@ -315,32 +506,34 @@ details p{color:var(--soft)}
 </section>
 
 <style>
-#oglasavanje{background:var(--night);color:#fff}
+#oglasavanje{background:var(--nbg2);color:var(--nink);border-top:1px solid var(--nline)}
 .ads{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
-.ads p{color:#b9c4e0}
+.ads p{color:var(--nsoft)}
 .plist{display:grid;gap:12px}
-.pi{display:flex;justify-content:space-between;gap:16px;padding:18px 20px;border:1px solid var(--line-n);border-radius:14px;background:#ffffff06}
+.pi{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--nline);border-radius:14px;background:var(--nbg)}
+.pi>div:first-child{min-width:0}
 .pi b{display:block;font:700 17px "Inter Tight",sans-serif}
-.pi span{font-size:14px;color:#9aa6c4}
-.pi .pr{font:800 20px "Inter Tight",sans-serif;color:var(--sig);white-space:nowrap}
+.pi span{font-size:14px;color:var(--nsoft)}
+.pi .cijena{flex:none;font:800 20px "Inter Tight",sans-serif;color:var(--gold);white-space:nowrap;text-align:right}
+@media(max-width:480px){.pi{flex-direction:column;align-items:flex-start;gap:8px}.pi .cijena{text-align:left}}
 @media(max-width:820px){.ads{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="oglasavanje">
   <div class="wrap ads">
     <div><h2>Oglašavanje</h2><p>Kad neko ostane bez vode ili struje, treba mu vodoinstalater, električar, bojler ili agregat. Vaš oglas vidi baš u tom trenutku.</p><a class="cta" href="https://www.instagram.com/ostalibez/">Pišite nam na Instagramu</a></div>
     <div class="plist">
-      <div class="pi"><div><b>Sponzor sedmice</b><span>Logo i rečenica u svakom jutarnjem pregledu i na vrhu stranice, 7 dana</span></div><div class="pr">od 30 KM</div></div>
-      <div class="pi"><div><b>Provjereni majstor</b><span>Stalno mjesto na stranici, po kategoriji i općini</span></div><div class="pr">od 20 KM/mj</div></div>
-      <div class="pi"><div><b>Hitna objava</b><span>Npr. dostava vode danas u naselju bez vode</span></div><div class="pr">od 15 KM</div></div>
+      <div class="pi"><div><b>Sponzor sedmice</b><span>Logo i rečenica u svakom jutarnjem pregledu i na vrhu stranice, 7 dana</span></div><div class="cijena">od 30 KM</div></div>
+      <div class="pi"><div><b>Provjereni majstor</b><span>Stalno mjesto na stranici, po kategoriji i općini</span></div><div class="cijena">od 20 KM/mj</div></div>
+      <div class="pi"><div><b>Hitna objava</b><span>Npr. dostava vode danas u naselju bez vode</span></div><div class="cijena">od 15 KM</div></div>
     </div>
   </div>
 </section>
 
 <style>
-footer{background:#060c1c;color:#8f9bbd;font-size:14px}
+footer{background:var(--foot);color:var(--nsoft2);font-size:14px;border-top:1px solid var(--nline)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
 footer p{max-width:70ch;margin:0}
-footer .logo{color:#fff}
+footer .logo{color:var(--nink)}
 </style>
 <footer class="band">
   <div class="wrap">
@@ -397,17 +590,30 @@ function render(){
   $('np').textContent=D.status.plin.ok?'Uredno':'Provjeri';$('lp').textContent='plin · Sarajevogas';$('lp').title=D.status.plin.tekst;
   board();
   $('vlist').innerHTML=D.voda.map(v=>`<article class="vcard"><div class="vmeta"><svg class="ic"><use href="#i-sat"/></svg>Radovi ${esc(dlabel(v.datum))} · objavljeno ${esc(vdate(v.objava))}</div><p>${esc(v.naslov||'')} ${esc(v.napomena)}</p><div class="chips">${v.ulice.map(u=>`<span class="chip${hit(u)?' hit':''}">${esc(u)}</span>`).join('')}</div><a class="src" href="${esc(v.izvor)}">Originalna objava ViK-a</a></article>`).join('');
-  const ops=['Sve',...new Set(S.map(r=>r[0]))];
-  $('opc').innerHTML=ops.map(o=>`<button type="button" data-o="${esc(o)}" aria-pressed="${o===op}">${esc(o)}</button>`).join('');
+  const OPC=['Centar','Stari Grad','Novo Sarajevo','Novi Grad','Ilidža','Vogošća','Hadžići','Ilijaš','Trnovo'];
+  const ops=['Sve',...new Set([...OPC,...S.map(r=>r[0])])];
+  const broj=o=>new Set(S.filter(r=>o==='Sve'||r[0]===o).map(r=>r[1])).size;
+  $('opc').innerHTML=ops.map(o=>{const n=broj(o);return `<button type="button" data-o="${esc(o)}" aria-pressed="${o===op}"${n?'':' class="nula"'}>${esc(o)} <span class="br">${n}</span></button>`}).join('');
   const shown=S.filter(r=>op==='Sve'||r[0]===op).sort((a,b)=>hit(b[1])-hit(a[1]));
   const lim=all?shown:shown.slice(0,15);
-  $('tb').innerHTML=lim.map(r=>`<tr class="${hit(r[1])?'hit':''}"><td><b>${esc(r[1])}</b></td><td>${esc(r[0])}</td><td data-o="${esc(r[0])}">${esc(r[2])}</td><td class="t">${esc(r[4])}<div class="s">${esc(dlabel(r[3]))}</div></td></tr>`).join('')||'<tr><td colspan="4">Nema najava za odabranu općinu.</td></tr>';
+  $('tb').innerHTML=lim.map(r=>`<tr class="${hit(r[1])?'hit':''}"><td><b>${esc(r[1])}</b></td><td>${esc(r[0])}</td><td data-o="${esc(r[0])}">${esc(r[2])}</td><td class="t">${esc(r[4])}<div class="s">${esc(dlabel(r[3]))}</div></td></tr>`).join('')||`<tr class="prazno"><td colspan="4">Nema najavljenih isključenja struje za ${esc(op)}. Najave provjeravamo svakih 30 minuta.</td></tr>`;
   $('more').hidden=shown.length<=15||all;$('more').textContent=`Prikaži svih ${shown.length}`;
   $('ssrc').innerHTML=`Izvor: <a href="${esc(D.struja_izvor)}">planska isključenja Elektroprivrede BiH</a>`;
-  if(D.sponzor)$('spt').textContent=D.sponzor;
+  sponzor(D.sponzor);
   mineBox();
   const streets=[...new Set([...(D.voda[0]?.ulice||[]).slice(0,2),...S.slice(0,2).map(r=>r[1])])];
   $('sugg').innerHTML=streets.length?'Probaj: '+streets.map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join(''):'';
+}
+function sponzor(sp){
+  if(!sp)return;
+  if(typeof sp==='string'){$('spt').textContent=sp;$('spIme').textContent='Sponzor sedmice';return}
+  if(sp.ime){$('spIme').textContent=sp.ime;if(!sp.logo)$('spLogo').textContent=sp.ime.trim()[0].toUpperCase()}
+  if(sp.tekst)$('spt').textContent=sp.tekst;
+  if(sp.logo){const i=document.createElement('img');i.src=sp.logo;i.alt=sp.ime||'';$('spLogo').replaceChildren(i)}
+  const a=$('spAkc');a.replaceChildren();
+  const btn=(cls,href,txt)=>{const e=document.createElement('a');e.className=cls;e.href=href;e.textContent=txt;a.appendChild(e)};
+  if(sp.tel)btn('glavno','tel:'+String(sp.tel).replace(/[^+0-9]/g,''),'Pozovi '+sp.tel);
+  if(sp.link)btn(sp.tel?'sporedno':'glavno',sp.link,'Posjeti stranicu');
 }
 function share(text){
   const u=encodeURIComponent(text+' '+SITE);
@@ -453,6 +659,15 @@ if(LIVE&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').
 if(LIVE){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://ostalibez.goatcounter.com/count';document.body.appendChild(g)}
 if(!q&&mine){q=mine;$('q').value=mine}
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;(q&&norm(q)!==norm(mine))?search():render()}).catch(()=>{$('upd').textContent='najave trenutno nedostupne'});
+}
+</script>
+<script>
+{
+  const b=document.getElementById('tema'),r=document.documentElement;
+  const tamna=()=>r.dataset.tema?r.dataset.tema==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  const oznaci=()=>{b.setAttribute('aria-label',tamna()?'Promijeni na svijetlu temu':'Promijeni na tamnu temu');document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=tamna()?'#0a1226':'#ffffff')};
+  b.addEventListener('click',()=>{const n=tamna()?'light':'dark';r.dataset.tema=n;try{localStorage.setItem('ostalibez-tema',n)}catch(e){}oznaci()});
+  oznaci();
 }
 </script>
 </body>
