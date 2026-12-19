@@ -28,6 +28,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Osvježavaj svakih 30 minuta
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "ostalibez-bot"
           git config user.email "ostalibez-bot@users.noreply.github.com"
@@ -42,7 +44,16 @@ jobs:
               if git push -q origin HEAD:main; then echo "Sačuvano."; break; fi
               echo "Push nije uspio, pokušavam ponovo."; sleep 15
             done
-            if [ "$i" -lt 11 ]; then sleep 1800; fi
+            # pokreni jutarnju (7-12 h) ili večernju (od 20 h) objavu ako još nije objavljena
+            H=$(TZ=Europe/Sarajevo date +%-H); DIO=""
+            if [ "$H" -ge 7 ] && [ "$H" -lt 12 ]; then DIO=jutro; DAN=$(TZ=Europe/Sarajevo date +%F); fi
+            if [ "$H" -ge 20 ]; then DIO=vece; DAN=$(TZ=Europe/Sarajevo date -d tomorrow +%F); fi
+            if [ -n "$DIO" ]; then
+              grep -qs "$DAN $DIO" viber_zadnje.txt || { echo "Pokrećem Viber objavu ($DIO)"; gh workflow run viber.yml --ref main -f akcija=objavi --repo "$GITHUB_REPOSITORY" || true; }
+              grep -qs "ig:$DAN-$DIO" instagram_zadnje.txt || { echo "Pokrećem Facebook i Instagram objavu ($DIO)"; gh workflow run instagram.yml --ref main -f akcija=objavi --repo "$GITHUB_REPOSITORY" || true; }
+            fi
+            # spavaj do sljedećeg :01 ili :31
+            if [ "$i" -lt 11 ]; then sleep $(( 1800 - $(date +%s) % 1800 + 60 )); fi
           done
       - name: Pokreni sljedeći krug
         if: success() || failure()
