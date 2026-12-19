@@ -40,9 +40,9 @@
 </script>
 <script>try{var t=localStorage.getItem("ostalibez-tema");if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
 <style>
-:root{color-scheme:light;--night:#0a1226;--night2:#111c38;--line-n:#22305a;--sig:#ffd400;--water:#3d9bff;--alert:#ff4d3d;--bg:#ffffff;--ink:#0a1226;--soft:#566079;--line:#e4e7ef;--panel:#f4f6fb;--nbg:#ffffff;--nbg2:#f4f6fb;--nline:#e4e7ef;--nink:#0a1226;--nsoft:#4b5672;--nsoft2:#5d6782;--nglass:#0a12260a;--nglass2:#0a122626;--board:#ffffff;--brow:#eef0f5;--gold:#8a6a00;--hglow:#e3ebff;--foot:#f4f6fb;--shadow:#0a122618;--grij:#d2541f;--plin:#0f8a6a}
-:root[data-tema=dark]{color-scheme:dark;--bg:#0d1530;--ink:#e9eefb;--soft:#9aa6c4;--line:#24305a;--panel:#121c3a;--nbg:#0a1226;--nbg2:#111c38;--nline:#22305a;--nink:#ffffff;--nsoft:#b9c4e0;--nsoft2:#8f9bbd;--nglass:#ffffff0d;--nglass2:#ffffff26;--board:#060c1c;--brow:#16213f;--gold:#ffd400;--hglow:#1d3a8a;--foot:#060c1c;--shadow:#0008;--grij:#ff8a5c;--plin:#7ee0b8}
-@media (prefers-color-scheme:dark){:root:not([data-tema=light]){color-scheme:dark;--bg:#0d1530;--ink:#e9eefb;--soft:#9aa6c4;--line:#24305a;--panel:#121c3a;--nbg:#0a1226;--nbg2:#111c38;--nline:#22305a;--nink:#ffffff;--nsoft:#b9c4e0;--nsoft2:#8f9bbd;--nglass:#ffffff0d;--nglass2:#ffffff26;--board:#060c1c;--brow:#16213f;--gold:#ffd400;--hglow:#1d3a8a;--foot:#060c1c;--shadow:#0008;--grij:#ff8a5c;--plin:#7ee0b8}}
+:root{color-scheme:light;--night:#0a1226;--night2:#111c38;--line-n:#22305a;--sig:#ffd400;--water:#3d9bff;--alert:#c62a1d;--alert-btn:#c42b1f;--bg:#ffffff;--ink:#0a1226;--soft:#566079;--line:#e4e7ef;--panel:#f4f6fb;--nbg:#ffffff;--nbg2:#f4f6fb;--nline:#e4e7ef;--nink:#0a1226;--nsoft:#4b5672;--nsoft2:#5d6782;--nglass:#0a12260a;--nglass2:#0a122626;--board:#ffffff;--brow:#eef0f5;--gold:#8a6a00;--hglow:#e3ebff;--foot:#f4f6fb;--shadow:#0a122618;--grij:#d2541f;--plin:#0f8a6a}
+:root[data-tema=dark]{color-scheme:dark;--alert:#ff8a80;--bg:#0d1530;--ink:#e9eefb;--soft:#9aa6c4;--line:#24305a;--panel:#121c3a;--nbg:#0a1226;--nbg2:#111c38;--nline:#22305a;--nink:#ffffff;--nsoft:#b9c4e0;--nsoft2:#8f9bbd;--nglass:#ffffff0d;--nglass2:#ffffff26;--board:#060c1c;--brow:#16213f;--gold:#ffd400;--hglow:#1d3a8a;--foot:#060c1c;--shadow:#0008;--grij:#ff8a5c;--plin:#7ee0b8}
+@media (prefers-color-scheme:dark){:root:not([data-tema=light]){color-scheme:dark;--alert:#ff8a80;--bg:#0d1530;--ink:#e9eefb;--soft:#9aa6c4;--line:#24305a;--panel:#121c3a;--nbg:#0a1226;--nbg2:#111c38;--nline:#22305a;--nink:#ffffff;--nsoft:#b9c4e0;--nsoft2:#8f9bbd;--nglass:#ffffff0d;--nglass2:#ffffff26;--board:#060c1c;--brow:#16213f;--gold:#ffd400;--hglow:#1d3a8a;--foot:#060c1c;--shadow:#0008;--grij:#ff8a5c;--plin:#7ee0b8}}
 :root[data-tema=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -289,7 +289,7 @@ td .s{font-size:13px;color:var(--soft)}
 .bi.grijanje{background:#ff8a5c1f}.bi.plin{background:#7ee0b81f}
 .pr-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
 .pr-h p{margin:.3em 0 0;color:var(--soft);max-width:620px}
-.pr-btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;background:var(--alert);color:#fff;font:700 16px Inter,sans-serif;min-height:48px;padding:0 20px;cursor:pointer}
+.pr-btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;background:var(--alert-btn);color:#fff;font:700 16px Inter,sans-serif;min-height:48px;padding:0 20px;cursor:pointer}
 .pr-btn .ic{width:20px;height:20px}
 .pr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .pr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
@@ -337,14 +337,14 @@ dialog.pd::backdrop{background:#0a1226b3}
       <button class="pr-btn" type="button" id="prOtvori"><svg class="ic"><use href="#i-struja"/></svg>Prijavi kvar</button>
     </div>
     <div class="pr-grid" id="prLista"></div>
-    <p class="pr-nap">Prijave se brišu nakon 12 sati. Kvar obavezno prijavi i dežurnoj službi ViK-a, Elektroprivrede, Toplana ili Sarajevogasa.</p>
+    <p class="pr-nap">Prijave nestaju sa stranice nakon 12 sati. Kvar obavezno prijavi i dežurnoj službi ViK-a, Elektroprivrede, Toplana ili Sarajevogasa.</p>
   </div>
 </section>
 
 <dialog class="pd" id="prDlg" aria-labelledby="prNaslov">
   <form method="dialog" id="prForma">
     <h3 id="prNaslov">Prijavi kvar</h3>
-    <p class="sub">Bez imena i broja telefona. Prijava se odmah vidi na stranici.</p>
+    <p class="sub">Bez imena i broja telefona. Ti je vidiš odmah, a ostali za nekoliko minuta.</p>
     <label class="l" id="uslL">Šta je nestalo?</label>
     <div class="usl" role="radiogroup" aria-labelledby="uslL">
       <input type="radio" name="u" id="u1" value="voda" checked><label for="u1"><svg class="ic s-voda"><use href="#i-voda"/></svg>Voda</label>
@@ -360,7 +360,7 @@ dialog.pd::backdrop{background:#0a1226b3}
       <div><label class="l" for="prOd">Od kada?</label>
         <select id="prOd"><option>Upravo sada</option><option>Prije sat vremena</option><option>Od jutros</option><option>Od sinoć</option></select></div>
     </div>
-    <p class="fine">Lažne prijave brišemo. Slanjem potvrđuješ da je prijava tačna koliko znaš.</p>
+    <p class="fine">Ne upisuj ime, broj telefona ni druge lične podatke. Lažne prijave brišemo. Više u <a href="privatnost.html">politici privatnosti</a>.</p>
     <div class="akc"><button class="ne" value="cancel" type="submit" formnovalidate>Odustani</button><button class="ok" value="ok" type="submit">Pošalji prijavu</button></div>
   </form>
 </dialog>
@@ -495,7 +495,7 @@ details p{color:var(--soft)}
 </style>
 <section class="band" id="pitanja">
   <div class="wrap faq">
-    <div><h2>Česta pitanja</h2><p class="src">Ne nalaziš odgovor? Piši nam na Instagramu.</p></div>
+    <div><h2>Česta pitanja</h2><p class="src">Ne nalaziš odgovor? Piši nam na ostalibez@gmail.com ili na Instagramu.</p></div>
     <div>
       <details><summary>Zašto nema vode u Sarajevu danas?</summary><p>Najčešće zbog redovnih popravki kvarova na vodovodnoj mreži. ViK objavljuje spisak ulica bez vode, a mi ga prikazujemo na jednom mjestu, s pretragom po ulici.</p></details>
       <details><summary>Gdje vidjeti planirana isključenja struje u Sarajevu?</summary><p>Elektroprivreda BiH objavljuje planska isključenja po općinama, ulicama i kućnim brojevima. Ovdje ih filtriraš po općini i pretražuješ po svojoj ulici.</p></details>
@@ -509,6 +509,7 @@ details p{color:var(--soft)}
 #oglasavanje{background:var(--nbg2);color:var(--nink);border-top:1px solid var(--nline)}
 .ads{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
 .ads p{color:var(--nsoft)}
+.ads .kontakt-n{margin-top:14px;font-size:15px}
 .plist{display:grid;gap:12px}
 .pi{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--nline);border-radius:14px;background:var(--nbg)}
 .pi>div:first-child{min-width:0}
@@ -520,9 +521,9 @@ details p{color:var(--soft)}
 </style>
 <section class="band" id="oglasavanje">
   <div class="wrap ads">
-    <div><h2>Oglašavanje</h2><p>Kad neko ostane bez vode ili struje, treba mu vodoinstalater, električar, bojler ili agregat. Vaš oglas vidi baš u tom trenutku.</p><a class="cta" href="https://www.instagram.com/ostalibez/">Pišite nam na Instagramu</a></div>
+    <div><h2>Oglašavanje</h2><p>Kad neko ostane bez vode ili struje, treba mu vodoinstalater, električar, bojler ili agregat. Vaš oglas vidi baš u tom trenutku.</p><a class="cta" href="mailto:ostalibez@gmail.com">Pišite nam: ostalibez@gmail.com</a><p class="kontakt-n">Ili u poruci na <a href="https://www.instagram.com/ostalibez/">Instagramu</a>.</p></div>
     <div class="plist">
-      <div class="pi"><div><b>Sponzor sedmice</b><span>Vaša firma 7 dana na vrhu stranice i u svakoj jutarnjoj objavi na Viberu, Instagramu i Facebooku.</span></div><div class="cijena">od 30 KM</div></div>
+      <div class="pi"><div><b>Sponzor sedmice</b><span>Vaša firma 7 dana na vrhu stranice, a po dogovoru i u objavama na Viberu, Instagramu i Facebooku.</span></div><div class="cijena">od 30 KM</div></div>
       <div class="pi"><div><b>Provjereni majstor</b><span>Vaše ime i broj u spisku majstora za vašu općinu. Ljudi kojima je nestalo vode ili struje vide vas odmah uz najavu.</span></div><div class="cijena">od 20 KM/mj</div></div>
     </div>
   </div>
@@ -533,11 +534,15 @@ footer{background:var(--foot);color:var(--nsoft2);font-size:14px;border-top:1px 
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
 footer p{max-width:70ch;margin:0}
 footer .logo{color:var(--nink)}
+footer .pravno{display:flex;flex-wrap:wrap;gap:8px 22px;width:100%;padding-top:14px;border-top:1px solid var(--nline)}
+footer .pravno a{color:var(--nink);text-decoration:none}
+footer .pravno a:hover{text-decoration:underline}
 </style>
 <footer class="band">
   <div class="wrap">
     <a class="logo" href="#top"><span class="mark"><svg class="ic"><use href="#i-voda"/></svg></span>Ostali bez</a>
     <p>Nezavisan servis, nije povezan s ViK-om, Elektroprivredom BiH, Toplanama ni Sarajevogasom. Prikazujemo samo njihove javne najave, uz link na original. © 2026 Ostali bez</p>
+    <div class="pravno" role="navigation" aria-label="Pravne informacije"><a href="privatnost.html">Politika privatnosti</a><a href="uslovi.html">Uslovi korištenja</a><a href="mailto:ostalibez@gmail.com">ostalibez@gmail.com</a></div>
   </div>
 </footer>
 
