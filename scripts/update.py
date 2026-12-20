@@ -40,8 +40,29 @@ def text(fragment):
 
 
 def parse_date(s):
-    m = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", s)
+    m = re.search(r"(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4})", s)
     return datetime(int(m[3]), int(m[2]), int(m[1])).date() if m else None
+
+
+SKRACENICE = re.compile(r"\b(Dr|Prof|Mr|Sv|Ing|br|ef)\.\s*")
+
+
+def ulice_iz(recenica):
+    """Iz rečenice "... u ulici X", "... u ulicama: X, Y i Z" ili "... za naselja: X, Y" vrati spisak."""
+    recenica = re.sub(r",?\s+te\s+u\s+naseljima\s*", ", ", recenica)
+    # spisak počinje iza "vodosnabdijevanja", da "radovi u ulici X, zbog čega..." ne uđe u spisak
+    i = recenica.lower().rfind("vodosnabd")
+    m = re.search(r"\b(?:ulic(?:ama|i)|naselj(?:ima|a|u))\s*:?\s*(.+)$", recenica[max(i, 0):])
+    if not m:
+        return []
+    out = []
+    for u in re.split(r",|\s+i\s+", m[1].strip(" .")):
+        u = u.strip(" .").replace("\u00a7", ".")
+        if re.match(r"dio naselja\s+", u, re.I):
+            u = re.sub(r"dio naselja\s+", "", u, flags=re.I) + " (dio)"
+        if u and len(u) < 60:
+            out.append(u)
+    return out
 
 
 def voda():
@@ -57,23 +78,36 @@ def voda():
         low = (title + " " + sadrzaj).lower()
         if "kanalizac" in low or "vodosnabd" not in low and "vodovod" not in low:
             continue
-        dan = parse_date(title) or parse_date(objava)
-        if not dan or dan < TODAY:
-            continue
-        m = re.search(r"ulicama?:\s*(.+?)\.(?:\s|$)", sadrzaj)
-        if not m:
-            continue
-        ulice = [u.strip(" .") for u in re.split(r",|\s+i\s+", m[1]) if u.strip(" .")]
+        zadani = parse_date(title) or parse_date(objava)
+        sadrzaj = re.sub(r"\.?\s+Normalizaciju", ". Normalizaciju", sadrzaj)
+        sadrzaj = re.sub(r"\s+Za sve informacije.*$", "", sadrzaj)
         povratak = re.search(r"(Normalizaciju[^.]*\.)", sadrzaj)
-        out.append({
-            "datum": dan.isoformat(),
-            "objava": objava.replace(" u ", " "),
-            "naslov": title,
-            "napomena": povratak[1] if povratak else "",
-            "ulice": ulice,
-            "izvor": "https://www.viksa.ba" + link,
-        })
-    out.sort(key=lambda x: (x["datum"], x["objava"]), reverse=True)
+        # "Dr. Mustafe" i "ef. Musića" ne smiju prekinuti rečenicu; § se poslije vraća u tačku
+        zasticeno = SKRACENICE.sub(lambda m: m[1] + "\u00a7 ", sadrzaj)
+        po_danu, zadnji = {}, None
+        for rec in re.split(r"\.\s+(?=[A-ZČĆŠŽĐ])", zasticeno):
+            # datum iz rečenice važi i za sljedeće rečenice bez datuma
+            zadnji = parse_date(rec) or zadnji
+            if "vodosnabd" not in rec.lower() or rec.startswith("Normalizaciju"):
+                continue
+            ulice = ulice_iz(rec)
+            dan = zadnji or zadani
+            if not ulice or not dan:
+                continue
+            lista = po_danu.setdefault(dan, [])
+            lista += [u for u in ulice if u not in lista]
+        for dan, ulice in po_danu.items():
+            if dan < TODAY:
+                continue
+            out.append({
+                "datum": dan.isoformat(),
+                "objava": objava.replace(" u ", " "),
+                "naslov": title,
+                "napomena": povratak[1] if povratak else "",
+                "ulice": ulice,
+                "izvor": "https://www.viksa.ba" + link,
+            })
+    out.sort(key=lambda x: (x["datum"], x["objava"]))
     return out
 
 
