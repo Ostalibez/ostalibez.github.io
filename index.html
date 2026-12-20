@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ostali bez Sarajevo</title>
+<title>Nestanak vode i struje Sarajevo danas – Ostali bez</title>
 <meta name="claude:search" content="Ostali bez je servis koji prikazuje najavljene prekide vode, struje, grijanja i plina u Kantonu Sarajevo. Posjetilac upiše ulicu i odmah vidi ima li najave za danas ili sutra, filtrira po općini i podijeli upozorenje komšijama preko Vibera ili WhatsAppa. Tamnoplava stranica u stilu aerodromske table polazaka, sa žutim akcentom i linijskim ikonama.">
-<meta name="description" content="Prekidi vode, struje, grijanja i plina u Sarajevu danas i sutra. Sve najave ViK-a, Elektroprivrede BiH, Toplana i Sarajevogasa na jednom mjestu. Upiši svoju ulicu.">
+<meta name="description" content="Ko danas i sutra ostaje bez vode, struje, grijanja ili plina u Sarajevu? Najave ViK-a, Elektroprivrede BiH, Toplana i Sarajevogasa po ulicama i općinama. Upiši svoju ulicu.">
 <link rel="canonical" href="https://ostalibez.github.io/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0a1226">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="bs_BA">
 <meta property="og:site_name" content="Ostali bez">
-<meta property="og:title" content="Ostali bez – prekidi vode i struje u Sarajevu danas">
+<meta property="og:title" content="Nestanak vode i struje u Sarajevu danas – Ostali bez">
 <meta property="og:description" content="Upiši svoju ulicu i provjeri da li danas ili sutra ostaješ bez vode, struje, grijanja ili plina.">
 <meta property="og:url" content="https://ostalibez.github.io/">
 <meta property="og:image" content="https://ostalibez.github.io/og.png">
@@ -167,7 +167,7 @@ nav .links a:hover{color:var(--nink)}
       <div class="inst" id="inst" hidden><span id="instt">Dodaj Ostali bez na početni ekran telefona, da ti je uvijek pri ruci.</span><span><button type="button" id="instb">Dodaj</button> <button type="button" id="instx" aria-label="Zatvori">Ne sada</button></span></div>
     </div>
     <div class="board" aria-label="Najave prekida">
-      <div class="board-h"><strong>Najavljeni prekidi</strong><span class="live"><span class="dot"></span><span id="upd">učitavam…</span></span></div>
+      <div class="board-h"><strong>Najavljeni prekidi</strong><span class="live"><span class="dot"></span><span id="upd"><!--s:upd-->učitavam…<!--/s:upd--></span></span></div>
       <div id="brows"></div>
       <div class="board-f"><span id="bmore"></span><a href="#struja">Sve najave</a></div>
     </div>
@@ -188,8 +188,8 @@ nav .links a:hover{color:var(--nink)}
 </style>
 <section class="stats" aria-label="Pregled po uslugama">
   <div class="band"><div class="wrap">
-    <div class="st"><svg class="ic s-voda"><use href="#i-voda"/></svg><div><div class="n" id="nv">–</div><div class="l">ulica bez vode, danas i sutra</div></div></div>
-    <div class="st"><svg class="ic s-struja"><use href="#i-struja"/></svg><div><div class="n" id="ns">–</div><div class="l">ulica bez struje, danas i sutra</div></div></div>
+    <div class="st"><svg class="ic s-voda"><use href="#i-voda"/></svg><div><div class="n" id="nv"><!--s:nv-->–<!--/s:nv--></div><div class="l">ulica bez vode, danas i sutra</div></div></div>
+    <div class="st"><svg class="ic s-struja"><use href="#i-struja"/></svg><div><div class="n" id="ns"><!--s:ns-->–<!--/s:ns--></div><div class="l">ulica bez struje, danas i sutra</div></div></div>
     <div class="st"><svg class="ic s-grij"><use href="#i-grijanje"/></svg><div><div class="n" id="ng">–</div><div class="l" id="lg">Toplane</div></div></div>
     <div class="st"><svg class="ic s-plin"><use href="#i-plin"/></svg><div><div class="n" id="np">–</div><div class="l" id="lp">Sarajevogas</div></div></div>
   </div></div>
@@ -241,12 +241,14 @@ nav .links a:hover{color:var(--nink)}
 .chip{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 10px;font-size:14px;font-weight:500}
 .chip.hit{background:var(--sig);border-color:var(--sig);color:#0a1226}
 .src{font-size:14px;color:var(--soft)}
+.veze-n{margin-top:12px;line-height:1.9}.veze-n a{color:var(--ink);font-weight:600}
 @media(max-width:760px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="voda">
   <div class="wrap">
     <div class="sec-h"><div class="ttl"><span class="bi voda"><svg class="ic"><use href="#i-voda"/></svg></span><h2>Bez vode</h2></div><p>Najave ViK-a za danas i sutra.</p></div>
-    <div class="vgrid" id="vlist"></div>
+    <div class="vgrid" id="vlist"><!--s:voda--><!--/s:voda--></div>
+    <p class="src veze-n"><a href="/voda/">Sve ulice bez vode, po danima</a></p>
   </div>
 </section>
 
@@ -279,8 +281,9 @@ td .s{font-size:13px;color:var(--soft)}
   <div class="wrap">
     <div class="sec-h"><div class="ttl"><span class="bi struja"><svg class="ic"><use href="#i-struja"/></svg></span><h2>Bez struje</h2></div><p>Planska isključenja Elektroprivrede BiH za Kanton Sarajevo.</p></div>
     <div class="filter" id="opc" role="group" aria-label="Općina"></div>
-    <div class="tbl"><div class="scroll"><table class="stack"><thead><tr><th>Ulica</th><th>Općina</th><th>Kućni brojevi</th><th>Kada</th></tr></thead><tbody id="tb"></tbody></table></div><button class="more" id="more" type="button" hidden>Prikaži sve</button></div>
+    <div class="tbl"><div class="scroll"><table class="stack"><thead><tr><th>Ulica</th><th>Općina</th><th>Kućni brojevi</th><th>Kada</th></tr></thead><tbody id="tb"><!--s:struja--><!--/s:struja--></tbody></table></div><button class="more" id="more" type="button" hidden>Prikaži sve</button></div>
     <p class="src" id="ssrc" style="margin-top:12px"></p>
+    <p class="src veze-n">Isključenja po općinama: <a href="/centar/">Centar</a>, <a href="/stari-grad/">Stari Grad</a>, <a href="/novo-sarajevo/">Novo Sarajevo</a>, <a href="/novi-grad/">Novi Grad</a>, <a href="/ilidza/">Ilidža</a>, <a href="/vogosca/">Vogošća</a>, <a href="/hadzici/">Hadžići</a>, <a href="/ilijas/">Ilijaš</a>, <a href="/trnovo/">Trnovo</a></p>
   </div>
 </section>
 
@@ -542,7 +545,7 @@ footer .pravno a:hover{text-decoration:underline}
   <div class="wrap">
     <a class="logo" href="#top"><span class="mark"><svg class="ic"><use href="#i-voda"/></svg></span>Ostali bez</a>
     <p>Nezavisan servis, nije povezan s ViK-om, Elektroprivredom BiH, Toplanama ni Sarajevogasom. Prikazujemo samo njihove javne najave, uz link na original. © 2026 Ostali bez</p>
-    <div class="pravno" role="navigation" aria-label="Pravne informacije"><a href="privatnost.html">Politika privatnosti</a><a href="uslovi.html">Uslovi korištenja</a><a href="mailto:ostalibez@gmail.com">ostalibez@gmail.com</a></div>
+    <div class="pravno" role="navigation" aria-label="Pravne informacije"><a href="/voda/">Bez vode</a><a href="/struja/">Bez struje</a><a href="/grijanje/">Grijanje</a><a href="/plin/">Plin</a><a href="privatnost.html">Politika privatnosti</a><a href="uslovi.html">Uslovi korištenja</a><a href="mailto:ostalibez@gmail.com">ostalibez@gmail.com</a></div>
   </div>
 </footer>
 
