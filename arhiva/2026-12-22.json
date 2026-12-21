@@ -1,0 +1,443 @@
+{
+ "azurirano": "2026-12-22 00:01",
+ "status": {
+  "grijanje": {
+   "ok": false,
+   "tekst": "Toplane imaju obavijest o radovima ili zastoju. Provjeri na njihovoj stranici.",
+   "izvor": "https://www.toplanesarajevo.ba/korisnici/obavijest-o-radovima"
+  },
+  "plin": {
+   "ok": true,
+   "tekst": "Sarajevogas nema objavljenih najava prekida.",
+   "izvor": "https://www.sarajevogas.ba/category/vijesti/servisna-informacija/"
+  }
+ },
+ "voda": [
+  {
+   "datum": "2026-12-22",
+   "objava": "21.12.2026 15:29",
+   "naslov": "Informacija o planiranim radovima na vodovodnoj mreži za dan 22.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Bosanskih kraljeva",
+    "Hambina carina",
+    "Dobrinjske bolnice",
+    "Hakije Turajlića",
+    "Sulejmana Filipovića",
+    "Donji Hotonj",
+    "Šipska",
+    "Smaila Šikala",
+    "Humska",
+    "Hadži Mustafe Penjave",
+    "Drinska",
+    "Grada Bobovca",
+    "Vladimira Preloga"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12281"
+  }
+ ],
+ "struja": [
+  [
+   "Stari Grad",
+   "Branilaca Sarajeva",
+   "CRKVE",
+   "2026-12-22",
+   "09:00–11:00"
+  ],
+  [
+   "Stari Grad",
+   "Ferhadija",
+   "9, 11, 14 A, BB, VI-SPRA",
+   "2026-12-22",
+   "09:00–11:00"
+  ],
+  [
+   "Stari Grad",
+   "Maršala Tita",
+   "28",
+   "2026-12-22",
+   "09:00–11:00"
+  ],
+  [
+   "Stari Grad",
+   "Muhameda Kantardžića",
+   "BB",
+   "2026-12-22",
+   "09:00–11:00"
+  ],
+  [
+   "Stari Grad",
+   "Trg Alije Izetbegovića",
+   "BB",
+   "2026-12-22",
+   "09:00–11:00"
+  ],
+  [
+   "Stari Grad",
+   "Trg Oslobođenja",
+   "1, 3, BB",
+   "2026-12-22",
+   "09:00–11:00"
+  ],
+  [
+   "Stari Grad",
+   "Zelenih Beretki",
+   "3",
+   "2026-12-22",
+   "09:00–11:00"
+  ],
+  [
+   "Stari Grad",
+   "Štrosmajerova",
+   "1, 3, DO 1",
+   "2026-12-22",
+   "09:00–11:00"
+  ],
+  [
+   "Ilijaš",
+   "Crna Rijeka",
+   "BB",
+   "2026-12-22",
+   "09:00–14:00"
+  ],
+  [
+   "Ilijaš",
+   "Crnoriječki Put",
+   "212",
+   "2026-12-22",
+   "09:00–14:00"
+  ],
+  [
+   "Ilijaš",
+   "Dolovi",
+   "BB",
+   "2026-12-22",
+   "09:00–14:00"
+  ],
+  [
+   "Ilijaš",
+   "Kamenica",
+   "BB",
+   "2026-12-22",
+   "09:00–14:00"
+  ],
+  [
+   "Ilijaš",
+   "Ljubinići",
+   "BB",
+   "2026-12-22",
+   "09:00–14:00"
+  ],
+  [
+   "Ilidža",
+   "14. Maja 92.",
+   "49, 53, 55-57, 59-63",
+   "2026-12-22",
+   "09:00–15:00"
+  ],
+  [
+   "Ilidža",
+   "Dobrinjska",
+   "1-10, 12-13, 15, 17-19, 21-25, 27, 29, 31, 33-43, 45-46, 48-51, 53-55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 101, 103, 105, 109, 111, 115, 117, 179, 181, 16A, 48A, DO27, DO36, DO37, DO52A",
+   "2026-12-22",
+   "09:00–15:00"
+  ],
+  [
+   "Ilidža",
+   "Džemala Bijedića",
+   "281, 285, 287, 291, 293, DO291, IZA291",
+   "2026-12-22",
+   "09:00–15:00"
+  ],
+  [
+   "Ilidža",
+   "Zdenka Markulja",
+   "1, 3-5, 8-10, 12, 14-16, 18-20, 22, 24, 26, 28, 32, 36, 38, 40, 42, 44, 46, 48, 50, 54, 56, 58, DO4, DO64, IZA1",
+   "2026-12-22",
+   "09:00–15:00"
+  ],
+  [
+   "Ilijaš",
+   "Moševićka",
+   "169, 173, BB",
+   "2026-12-22",
+   "09:00–15:00"
+  ],
+  [
+   "Ilijaš",
+   "Moševička",
+   "BB",
+   "2026-12-22",
+   "09:00–15:00"
+  ],
+  [
+   "Ilijaš",
+   "Podlugovi",
+   "BB",
+   "2026-12-22",
+   "09:00–15:00"
+  ],
+  [
+   "Novi Grad",
+   "10. Maja",
+   "5",
+   "2026-12-22",
+   "09:30–13:30"
+  ],
+  [
+   "Novi Grad",
+   "14. Juna",
+   "36, 38, 40, 51-52, 55, 65, 69, 71, 79, 83, 97, 99, 101, 103, 105, 107, 109, 111, 113, 115, 117, 119, 121, 125, 127, 133, 139, 143, 145, 171, 85A, DO101, DO119, DO128, DO99, IZN73, PP47",
+   "2026-12-22",
+   "09:30–13:30"
+  ],
+  [
+   "Novi Grad",
+   "Ahatovićka",
+   "BB, DO141, DO155, DO71, ISP.263, IZN.155, IZN.159",
+   "2026-12-22",
+   "09:30–13:30"
+  ],
+  [
+   "Novi Grad",
+   "Biočki Put",
+   "14, 20",
+   "2026-12-22",
+   "09:30–13:30"
+  ],
+  [
+   "Novi Grad",
+   "Dobroševići",
+   "151, 311, DO147, DO163",
+   "2026-12-22",
+   "09:30–13:30"
+  ],
+  [
+   "Novi Grad",
+   "Dobroševička",
+   "164, DO50",
+   "2026-12-22",
+   "09:30–13:30"
+  ],
+  [
+   "Novi Grad",
+   "Ramiza Hrvačića",
+   "23, 25, 37, 58, 80, 88, 92, 98, 116, BB",
+   "2026-12-22",
+   "09:30–13:30"
+  ],
+  [
+   "Novi Grad",
+   "Tjepovački Put",
+   "33, 43, 45, 47, 51, 60, 62-65, 69, 71-83, 85, 87-88, 94, 98, 100, 102, 104, 106, 108, 110, 136, 138, 140-142, 144, 150, 152, 154-160, 162, 166, 170, 174, 162A, BB, DO141, DO155A, DO166, DO54, DO77, DO86, DO94, IZA112, IZN24, DO75",
+   "2026-12-22",
+   "09:30–13:30"
+  ],
+  [
+   "Novo Sarajevo",
+   "Novopazarska",
+   "46",
+   "2026-12-22",
+   "10:00–12:00"
+  ],
+  [
+   "Novo Sarajevo",
+   "Olovska",
+   "202, 122A, 200A",
+   "2026-12-22",
+   "10:00–12:00"
+  ],
+  [
+   "Novo Sarajevo",
+   "Posavska",
+   "61, 104, 61A, 61C, 61E, 61F, 61L, 61LJ, 61NJ, 61P, 61S, 61U, 61Z, 63J, 63M, 63N, 63NJ, 63P, 63R, DO61 D, DO61O, K.61-V",
+   "2026-12-22",
+   "10:00–12:00"
+  ],
+  [
+   "Novo Sarajevo",
+   "Teočačka",
+   "23, 25, 27, 36, 45, 47-49, 51, 59, 61-63, 65-70, 72, 74, 76, 78, 80, 84, 88, 90, 92, 94, 96, 98, DO88",
+   "2026-12-22",
+   "10:00–12:00"
+  ],
+  [
+   "Novo Sarajevo",
+   "Triglavska",
+   "51, 53, 55, 78, 80, 82, 86, 88, 90, 92, 94, 96, 82A, DO53, DO78, DO80, DO88, DO96, PP88, PP92",
+   "2026-12-22",
+   "10:00–12:00"
+  ],
+  [
+   "Novo Sarajevo",
+   "Šanac",
+   "36, 40, 42, 44, 46, 63, 70, 74, 89, 97, 99, 105, 109, 111, 117, 117A, 72C",
+   "2026-12-22",
+   "10:00–12:00"
+  ],
+  [
+   "Ilijaš",
+   "Moševićka",
+   "169, 173, BB",
+   "2026-12-22",
+   "11:30–12:30"
+  ],
+  [
+   "Ilijaš",
+   "Moševička",
+   "BB",
+   "2026-12-22",
+   "11:30–12:30"
+  ],
+  [
+   "Ilijaš",
+   "Podlugovi",
+   "BB",
+   "2026-12-22",
+   "11:30–12:30"
+  ],
+  [
+   "Stari Grad",
+   "Bajramuša",
+   "2",
+   "2026-12-22",
+   "11:30–14:30"
+  ],
+  [
+   "Stari Grad",
+   "Braće Nuhić",
+   "1-4, 6-14, 16-25, 27, 29, 31",
+   "2026-12-22",
+   "11:30–14:30"
+  ],
+  [
+   "Stari Grad",
+   "Gornjetrčivode",
+   "46, 56, 58",
+   "2026-12-22",
+   "11:30–14:30"
+  ],
+  [
+   "Stari Grad",
+   "Iza Gaja",
+   "2, 6, 16, 20",
+   "2026-12-22",
+   "11:30–14:30"
+  ],
+  [
+   "Stari Grad",
+   "Jarčedoli",
+   "2, 4-9, 11-18, 20-22, 25-35, 37-42, 44, 46, 48, 105, BB, DO 1, DO 2",
+   "2026-12-22",
+   "11:30–14:30"
+  ],
+  [
+   "Stari Grad",
+   "Jedileri",
+   "DO 3",
+   "2026-12-22",
+   "11:30–14:30"
+  ],
+  [
+   "Stari Grad",
+   "Močila",
+   "1-3, 5-9, 11-14, 17-19, 21-43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 69, 71, 73, 75, 77, 79",
+   "2026-12-22",
+   "11:30–14:30"
+  ],
+  [
+   "Stari Grad",
+   "Močila Terezija",
+   "1-13, 15",
+   "2026-12-22",
+   "11:30–14:30"
+  ],
+  [
+   "Stari Grad",
+   "Nalina",
+   "59, 61",
+   "2026-12-22",
+   "11:30–14:30"
+  ],
+  [
+   "Stari Grad",
+   "Trčivode",
+   "33",
+   "2026-12-22",
+   "11:30–14:30"
+  ],
+  [
+   "Ilijaš",
+   "Borak",
+   "BB",
+   "2026-12-22",
+   "12:00–15:00"
+  ],
+  [
+   "Ilijaš",
+   "Gornji Ivančići",
+   "BB",
+   "2026-12-22",
+   "12:00–15:00"
+  ],
+  [
+   "Ilijaš",
+   "Jelik",
+   "BB",
+   "2026-12-22",
+   "12:00–15:00"
+  ],
+  [
+   "Ilijaš",
+   "Nišići",
+   "BB",
+   "2026-12-22",
+   "12:00–15:00"
+  ],
+  [
+   "Stari Grad",
+   "Hercina",
+   "6-7, 9-12, 14-17, 19, 23, 25, 27, 29, 31, 33, 37, 39, 43, 45",
+   "2026-12-22",
+   "13:00–15:30"
+  ],
+  [
+   "Stari Grad",
+   "Ispod Budakovića",
+   "2-7, 9-25, 27-32, 34, 36, 38, 47, 51, 59, 61, 63, 65, 67, 69",
+   "2026-12-22",
+   "13:00–15:30"
+  ],
+  [
+   "Stari Grad",
+   "Medrese",
+   "6, 10-13, 15-18, 20-22, 24-25, 27",
+   "2026-12-22",
+   "13:00–15:30"
+  ],
+  [
+   "Stari Grad",
+   "Nerkesina",
+   "1, 3, 5-18, 20-22, 24-31, 33-40, 42, 44-50, 52, 54, 56",
+   "2026-12-22",
+   "13:00–15:30"
+  ],
+  [
+   "Stari Grad",
+   "Safvet-Bega Bašagića",
+   "73, 79, 91, 121",
+   "2026-12-22",
+   "13:00–15:30"
+  ],
+  [
+   "Stari Grad",
+   "Sagrdžije Čikma",
+   "1-2, 4-13, 15-18, 20-25, 30, 32, 34, 40",
+   "2026-12-22",
+   "13:00–15:30"
+  ]
+ ],
+ "struja_izvor": "https://www.epbih.ba/stranica/servisne-informacije",
+ "sponzor": null,
+ "greske": []
+}
