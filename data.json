@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-21 06:31",
+ "azurirano": "2026-12-21 08:31",
  "status": {
   "grijanje": {
    "ok": false,
@@ -32,6 +32,28 @@
     "Smaila Balića"
    ],
    "izvor": "https://www.viksa.ba/clanak/12276"
+  },
+  {
+   "datum": "2026-12-21",
+   "objava": "21.12.2026 08:11",
+   "naslov": "Informacija o radovima na vodovodnoj mreži za dan 21.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Sedrenik čikma",
+    "Hadžijska ravan",
+    "Izeta Karšića",
+    "Jusufa Juke Gojaka",
+    "Grada Bobovca",
+    "Barice",
+    "Rosulje X",
+    "Rosulje VIII",
+    "Hadži Mustafe Penjave",
+    "Smaila Šikala",
+    "Smaila Balića",
+    "Ahmeda Rizve",
+    "Vogoščanskih odreda"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12277"
   }
  ],
  "struja": [
