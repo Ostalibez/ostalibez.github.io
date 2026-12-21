@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-21 14:31",
+ "azurirano": "2026-12-21 15:31",
  "status": {
   "grijanje": {
    "ok": false,
@@ -54,6 +54,28 @@
     "Vogoščanskih odreda"
    ],
    "izvor": "https://www.viksa.ba/clanak/12277"
+  },
+  {
+   "datum": "2026-12-22",
+   "objava": "21.12.2026 15:29",
+   "naslov": "Informacija o planiranim radovima na vodovodnoj mreži za dan 22.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Bosanskih kraljeva",
+    "Hambina carina",
+    "Dobrinjske bolnice",
+    "Hakije Turajlića",
+    "Sulejmana Filipovića",
+    "Donji Hotonj",
+    "Šipska",
+    "Smaila Šikala",
+    "Humska",
+    "Hadži Mustafe Penjave",
+    "Drinska",
+    "Grada Bobovca",
+    "Vladimira Preloga"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12281"
   }
  ],
  "struja": [
