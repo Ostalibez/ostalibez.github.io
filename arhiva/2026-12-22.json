@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-22 07:31",
+ "azurirano": "2026-12-22 08:31",
  "status": {
   "grijanje": {
    "ok": false,
@@ -34,6 +34,34 @@
     "Vladimira Preloga"
    ],
    "izvor": "https://www.viksa.ba/clanak/12281"
+  },
+  {
+   "datum": "2026-12-22",
+   "objava": "22.12.2026 08:12",
+   "naslov": "Informacija o radovima na vodovodnoj mreži za dan 22.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Bosanskih kraljeva",
+    "Hambina carina",
+    "Dobrinjske bolnice",
+    "Hakije Turajlića",
+    "Sulejmana Filipovića",
+    "Donji Hotonj",
+    "Šipska",
+    "Hadži Mustafe Penjave",
+    "Smaila Šikala",
+    "Humska",
+    "Semira Frašte",
+    "Grada Bobovca",
+    "Vladimira Preloga",
+    "Trg Zlatnih ljiljana",
+    "Janka Jolovića",
+    "Gradačačka",
+    "Ferhat paše Sokolovića",
+    "Ćamila Marića",
+    "Plantaže"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12282"
   }
  ],
  "struja": [
