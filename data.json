@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-23 15:01",
+ "azurirano": "2026-12-23 16:01",
  "status": {
   "grijanje": {
    "ok": false,
@@ -71,6 +71,25 @@
     "Milinkladska"
    ],
    "izvor": "https://www.viksa.ba/clanak/12288"
+  },
+  {
+   "datum": "2026-12-24",
+   "objava": "23.12.2026 15:45",
+   "naslov": "Informacija o planiranim radovima na vodovodnoj mreži za dan 24.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Hošin brijeg",
+    "Gatačka",
+    "Trg Grada Prato",
+    "Andreja Andrejevića",
+    "Branka Mikulića",
+    "Gornji Hotonj II",
+    "Smaila Šikala",
+    "Humska",
+    "Stolačka",
+    "Tekija"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12292"
   }
  ],
  "struja": [
