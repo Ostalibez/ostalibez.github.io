@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-23 07:31",
+ "azurirano": "2026-12-23 09:01",
  "status": {
   "grijanje": {
    "ok": false,
@@ -38,6 +38,39 @@
     "Sedrenik"
    ],
    "izvor": "https://www.viksa.ba/clanak/12287"
+  },
+  {
+   "datum": "2026-12-23",
+   "objava": "23.12.2026 08:37",
+   "naslov": "Informacija o radovima na vodovodnoj mreži za dan 23.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Hambina carina",
+    "Dr. Fetaha Bećirbegovića",
+    "Kanara",
+    "Samira Radovca",
+    "Trg Grada Prato",
+    "Andreja Andrejevića",
+    "Šipska",
+    "Ćamila Sijerića",
+    "Sedrenik",
+    "Hadži Mustafe Penjave",
+    "Smaila Šikala",
+    "Humska",
+    "Muhameda Hadžijahića",
+    "Pofalićka",
+    "Rajlovačka cesta",
+    "Vidovci",
+    "Zaulica",
+    "Tukovi",
+    "Jošanička",
+    "Gornja Jošanica I",
+    "Ahmeda Rizve",
+    "Dobrinjske bolnice",
+    "Pašića put",
+    "Milinkladska"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12288"
   }
  ],
  "struja": [
