@@ -84,7 +84,8 @@ def poruka(d, sada):
         redovi.append("STRUJA: nema najava (EP BiH)")
 
     s = d.get("status", {})
-    redovi.append(f"GRIJANJE: {s.get('grijanje', {}).get('tekst', 'nema podataka')}  PLIN: {s.get('plin', {}).get('tekst', 'nema podataka')}")
+    redovi.append(f"GRIJANJE: {s.get('grijanje', {}).get('tekst', 'nema podataka')}")
+    redovi.append(f"PLIN: {s.get('plin', {}).get('tekst', 'nema podataka')}")
     if d.get("sponzor"):
         redovi.append(f"Sponzor: {d['sponzor']}")
     redovi.append(f"Provjeri svoju ulicu: {SITE}")
