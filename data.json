@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-24 07:31",
+ "azurirano": "2026-12-24 09:01",
  "status": {
   "grijanje": {
    "ok": false,
@@ -31,6 +31,32 @@
     "Tekija"
    ],
    "izvor": "https://www.viksa.ba/clanak/12292"
+  },
+  {
+   "datum": "2026-12-24",
+   "objava": "24.12.2026 08:58",
+   "naslov": "Informacija o radovima na vodovodnoj mreži za dan 24.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Hošin brijeg",
+    "Gatačka",
+    "Trg Grada Prato",
+    "Andreja Andrejevića",
+    "Branka Mikulića",
+    "Stolačka",
+    "Tekija",
+    "Skenderija",
+    "Hamdije Kreševljakovića",
+    "Mahmuta Bušatlije",
+    "Smaila Šikala",
+    "Humska",
+    "Gornji Hotonj",
+    "Zmaja od Bosne",
+    "Sade Hadžića",
+    "Trg Zlatnih ljiljana",
+    "Omera Kovača"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12293"
   }
  ],
  "struja": [
