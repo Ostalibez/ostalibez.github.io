@@ -1,9 +1,30 @@
 {
- "azurirano": "2026-12-24 16:01",
+ "azurirano": "2026-12-24 16:31",
  "status": {
   "grijanje": {
    "ok": false,
-   "tekst": "Toplane imaju obavijest o radovima ili zastoju. Provjeri na njihovoj stranici.",
+   "tekst": "Ne grije se: Skenderija, Hamdije Krševljakovića br. 14, 16, 18, 24 i 26; Fehima Efendije Čurčića br 1, 3, 5 i 8 (81 stan, do 17:00): Sanacija curenja tehnološke vode na toplovodu; Podvožnjak, Bulevar Meše Selimovića br. 23 (3 posl. prostora): Curenje tehnološke vode u poslovnom prostoru.",
+   "kratko": "ne grije Skenderija (81 stan, do 17:00), Podvožnjak (3 PP)",
+   "objekti": [
+    {
+     "kotlovnica": "Skenderija",
+     "adresa": "Hamdije Krševljakovića br. 14, 16, 18, 24 i 26; Fehima Efendije Čurčića br 1, 3, 5 i 8",
+     "nadleznost": "KJKP Toplane",
+     "od": "Četvrtak, 24.12.2026. 13:00",
+     "do": "Četvrtak, 24.12.2026. 17:00",
+     "stanova": "81 stan",
+     "razlog": "Sanacija curenja tehnološke vode na toplovodu."
+    },
+    {
+     "kotlovnica": "Podvožnjak",
+     "adresa": "Bulevar Meše Selimovića br. 23",
+     "nadleznost": "Vlasnik",
+     "od": "Petak, 18.12.2026. 11:00",
+     "do": "",
+     "stanova": "3 posl. prostora",
+     "razlog": "Curenje tehnološke vode u poslovnom prostoru."
+    }
+   ],
    "izvor": "https://www.toplanesarajevo.ba/korisnici/obavijest-o-radovima"
   },
   "plin": {
