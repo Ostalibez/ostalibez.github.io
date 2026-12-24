@@ -135,11 +135,58 @@ def struja():
     return out
 
 
+def stanova(broj):
+    """"81" -> "81 stan", "3 PP" -> "3 posl. prostora"."""
+    m = re.match(r"\s*(\d+)\s*(PP)?", broj or "")
+    if not m:
+        return broj.strip()
+    n = int(m[1])
+    if m[2]:
+        return f"{n} posl. {'prostor' if n % 10 == 1 and n % 100 != 11 else 'prostora'}"
+    if n % 10 == 1 and n % 100 != 11:
+        return f"{n} stan"
+    return f"{n} {'stana' if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else 'stanova'}"
+
+
 def grijanje():
-    page = text(get(TOP_URL))
-    if re.search(r"Sva kotlovska postrojenja su u funkciji", page, re.I):
-        return {"ok": True, "tekst": "Toplane navode da su sve kotlovnice u funkciji.", "izvor": TOP_LINK}
-    return {"ok": False, "tekst": "Toplane imaju obavijest o radovima ili zastoju. Provjeri na njihovoj stranici.", "izvor": TOP_LINK}
+    """Čita tabelu "Pregled objekata koji se ne griju" sa stranice Toplana."""
+    page = get(TOP_LINK)
+    if "<table" not in page:
+        raise RuntimeError("tabela Toplana nije pronađena (možda je stranica promijenjena)")
+    tbody = (re.search(r"<tbody>(.*?)</tbody>", page, re.S) or [None, ""])[1]
+    objekti = []
+    for row in re.findall(r"<tr>(.*?)</tr>", tbody, re.S):
+        td = [text(t) for t in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if len(td) < 8:
+            continue
+        rok = re.search(r"(\d{1,2}\.\d{1,2}\.\d{4})\.?\s*(\d{1,2}:\d{2})?", td[5])
+        objekti.append({
+            "kotlovnica": td[0], "adresa": td[1], "nadleznost": td[2],
+            "od": td[4], "do": td[5] if rok else "", "stanova": stanova(td[6]), "razlog": td[7],
+        })
+    if not objekti:
+        return {"ok": True, "tekst": "Toplane nemaju objekata koji se ne griju.", "kratko": "uredno",
+                "objekti": [], "izvor": TOP_LINK}
+
+    def kad(o):
+        m = re.search(r"(\d{1,2})\.(\d{1,2})\.\d{4}\.?\s*(\d{1,2}:\d{2})?", o["do"])
+        if not m:
+            return ""
+        dan = f"{int(m[1])}.{int(m[2])}."
+        isti = TODAY.day == int(m[1]) and TODAY.month == int(m[2])
+        return f", do {m[3]}" if isti and m[3] else f", do {dan}" + (f" {m[3]}" if m[3] else "")
+
+    def broj(o):
+        m = re.match(r"\d+", o["stanova"])
+        return (0 if "posl" in o["stanova"] else 1, int(m[0]) if m else 0)
+
+    objekti.sort(key=broj, reverse=True)
+    dijelovi = [f"{o['kotlovnica']} ({o['stanova'].replace('posl. prostora', 'PP').replace('posl. prostor', 'PP')}{kad(o)})"
+                for o in objekti]
+    tekst = "Ne grije se: " + "; ".join(f"{o['kotlovnica']}, {o['adresa']} ({o['stanova']}{kad(o)}): {o['razlog'].rstrip('.')}" for o in objekti) + "."
+    kratko = "ne grije " + (", ".join(dijelovi) if len(objekti) <= 2
+                            else f"{len(objekti)} kotlovnica, npr. {dijelovi[0]}")
+    return {"ok": False, "tekst": tekst, "kratko": kratko, "objekti": objekti, "izvor": TOP_LINK}
 
 
 def plin():
