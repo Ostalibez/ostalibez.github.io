@@ -102,6 +102,20 @@ def slika(d, sada, putanja):
                 prikazani += 1
         y += 28
 
+    # grijanje i plin: koliko redova trebaju, da se voda i struja skrate za toliko
+    s = d.get("status", {})
+    g_ok, p_ok = s.get("grijanje", {}).get("ok", True), s.get("plin", {}).get("ok", True)
+    p_txt = "uredno" if p_ok else "ima najava, provjeri stranicu"
+    g_txt = s.get("grijanje", {}).get("kratko") or ("uredno" if g_ok else "ima najava, provjeri stranicu")
+    if g_ok:
+        grij_redovi = [f"Grijanje: uredno  ·  Plin: {p_txt}"]
+    else:
+        grij_redovi = [f"Grijanje: {g_txt}", f"Plin: {p_txt}"]
+    grij_n = min(3, sum(len(prelomi(dr, r, tekst_f, W - 2 * M)) for r in grij_redovi))
+    vise = grij_n - 1
+    V_MAX = 5 - min(vise, 1)
+    S_MAX = 5 - max(0, vise - 1)
+
     # voda
     ulice_v = []
     for v in d.get("voda", []):
@@ -110,15 +124,15 @@ def slika(d, sada, putanja):
     if ulice_v:
         tekst = " · ".join(ulice_v)
         linije = prelomi(dr, tekst, tekst_f, W - 2 * M)
-        if len(linije) > 5:
-            # skrati na 5 redova i dodaj koliko ih je još
+        if len(linije) > V_MAX:
+            # skrati na V_MAX redova i dodaj koliko ih je još
             vidljive, n = [], 0
             for u in ulice_v:
-                if len(prelomi(dr, " · ".join(vidljive + [u]) + f" · i još {len(ulice_v)} ulica", tekst_f, W - 2 * M)) > 5:
+                if len(prelomi(dr, " · ".join(vidljive + [u]) + f" · i još {len(ulice_v)} ulica", tekst_f, W - 2 * M)) > V_MAX:
                     break
                 vidljive.append(u)
             tekst = " · ".join(vidljive) + f" · i još {len(ulice_v) - len(vidljive)}"
-        blok(WATER, "Voda", f"{len(ulice_v)} ulica · ViK", [tekst], 5)
+        blok(WATER, "Voda", f"{len(ulice_v)} ulica · ViK", [tekst], V_MAX)
     else:
         blok(WATER, "Voda", "ViK", ["Nema najavljenih prekida."], 1)
 
@@ -133,14 +147,11 @@ def slika(d, sada, putanja):
     if opc:
         uk = sum(len(x["ulice"]) for x in opc.values())
         redovi = [f"{o}: {len(x['ulice'])} ulica, {kratko(x['od'] + '–' + x['do'])} h" for o, x in sorted(opc.items(), key=lambda t: -len(t[1]["ulice"]))]
-        blok(SIG, "Struja", f"{uk} ulica · EP BiH", redovi, 5)
+        blok(SIG, "Struja", f"{uk} ulica · EP BiH", redovi, S_MAX)
     else:
         blok(SIG, "Struja", "EP BiH", ["Nema najavljenih prekida."], 1)
 
-    s = d.get("status", {})
-    g_ok, p_ok = s.get("grijanje", {}).get("ok", True), s.get("plin", {}).get("ok", True)
-    blok((255, 138, 92), "Grijanje i plin", "Toplane · Sarajevogas",
-         [f"Grijanje: {'uredno' if g_ok else 'ima najava, provjeri stranicu'}  ·  Plin: {'uredno' if p_ok else 'ima najava, provjeri stranicu'}"], 2)
+    blok((255, 138, 92), "Grijanje i plin", "Toplane · Sarajevogas", grij_redovi, 3)
 
     # podnožje
     dr.rounded_rectangle((M, H - 150, W - M, H - 64), 18, fill=SIG)
