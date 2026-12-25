@@ -1,11 +1,20 @@
 {
- "azurirano": "2026-12-25 09:01",
+ "azurirano": "2026-12-25 10:01",
  "status": {
   "grijanje": {
    "ok": false,
-   "tekst": "Ne grije se: Podvožnjak, Bulevar Meše Selimovića br. 23 (3 posl. prostora): Curenje tehnološke vode u poslovnom prostoru.",
-   "kratko": "ne grije Podvožnjak (3 PP)",
+   "tekst": "Ne grije se: Podvožnjak, Bulevar Meše Selimovića br. 29, 31,33 i 35 (407 stanova): Sanacija curenja tehnolške vode na toplovodu; Podvožnjak, Bulevar Meše Selimovića br. 23 (3 posl. prostora): Curenje tehnološke vode u poslovnom prostoru.",
+   "kratko": "ne grije Podvožnjak (407 stanova), Podvožnjak (3 PP)",
    "objekti": [
+    {
+     "kotlovnica": "Podvožnjak",
+     "adresa": "Bulevar Meše Selimovića br. 29, 31,33 i 35",
+     "nadleznost": "KJKP Toplane",
+     "od": "Petak, 25.12.2026. 09:00",
+     "do": "",
+     "stanova": "407 stanova",
+     "razlog": "Sanacija curenja tehnolške vode na toplovodu."
+    },
     {
      "kotlovnica": "Podvožnjak",
      "adresa": "Bulevar Meše Selimovića br. 23",
