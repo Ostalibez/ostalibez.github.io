@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-25 15:01",
+ "azurirano": "2026-12-25 16:01",
  "status": {
   "grijanje": {
    "ok": false,
@@ -74,6 +74,48 @@
     "Braće Tokovića"
    ],
    "izvor": "https://www.viksa.ba/clanak/12298"
+  },
+  {
+   "datum": "2026-12-26",
+   "objava": "25.12.2026 15:44",
+   "naslov": "Informacija o planiranim radovima na vodovodnoj mreži za dane 26., 27. i 28.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Kaukčijina",
+    "Ejuba Ademovića",
+    "Stolačka"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12304"
+  },
+  {
+   "datum": "2026-12-27",
+   "objava": "25.12.2026 15:44",
+   "naslov": "Informacija o planiranim radovima na vodovodnoj mreži za dane 26., 27. i 28.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Stari drum"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12304"
+  },
+  {
+   "datum": "2026-12-28",
+   "objava": "25.12.2026 15:44",
+   "naslov": "Informacija o planiranim radovima na vodovodnoj mreži za dane 26., 27. i 28.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Muhidina Čomage",
+    "Barica",
+    "Rosulje",
+    "Partizanskog odreda Zvijezda",
+    "Kenana Brkanića",
+    "Pofalićka",
+    "Smaila Šikala",
+    "Humska",
+    "Poturovići",
+    "Aleja Bosne Srebrene",
+    "Rajlovačka cesta"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12304"
   }
  ],
  "struja": [
