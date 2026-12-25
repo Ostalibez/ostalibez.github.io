@@ -1,18 +1,18 @@
 {
- "azurirano": "2026-12-25 10:01",
+ "azurirano": "2026-12-25 11:01",
  "status": {
   "grijanje": {
    "ok": false,
-   "tekst": "Ne grije se: Podvožnjak, Bulevar Meše Selimovića br. 29, 31,33 i 35 (407 stanova): Sanacija curenja tehnolške vode na toplovodu; Podvožnjak, Bulevar Meše Selimovića br. 23 (3 posl. prostora): Curenje tehnološke vode u poslovnom prostoru.",
-   "kratko": "ne grije Podvožnjak (407 stanova), Podvožnjak (3 PP)",
+   "tekst": "Ne grije se: Podvožnjak, Bulevar Meše Selimovića br. 29, 31,33 i 35 DZ Omer Maslić, Bihaćka br. 2, Bulevar Meše Selimovića br. 19, 21 A i 21B,23,25,27,37,39,41,43,45,51,53,55,57,63,65,67,69,75 (621 stan): Sanacija curenja tehnolške vode na toplovodu; Podvožnjak, Bulevar Meše Selimovića br. 23 (3 posl. prostora): Curenje tehnološke vode u poslovnom prostoru.",
+   "kratko": "ne grije Podvožnjak (621 stan), Podvožnjak (3 PP)",
    "objekti": [
     {
      "kotlovnica": "Podvožnjak",
-     "adresa": "Bulevar Meše Selimovića br. 29, 31,33 i 35",
+     "adresa": "Bulevar Meše Selimovića br. 29, 31,33 i 35 DZ Omer Maslić, Bihaćka br. 2, Bulevar Meše Selimovića br. 19, 21 A i 21B,23,25,27,37,39,41,43,45,51,53,55,57,63,65,67,69,75",
      "nadleznost": "KJKP Toplane",
-     "od": "Petak, 25.12.2026. 09:00",
+     "od": "Petak, 25.12.2026. 10:00",
      "do": "",
-     "stanova": "407 stanova",
+     "stanova": "621 stan",
      "razlog": "Sanacija curenja tehnolške vode na toplovodu."
     },
     {
