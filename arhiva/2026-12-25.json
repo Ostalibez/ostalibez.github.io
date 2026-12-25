@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-25 04:31",
+ "azurirano": "2026-12-25 05:01",
  "status": {
   "grijanje": {
    "ok": false,
@@ -267,7 +267,5 @@
  ],
  "struja_izvor": "https://www.epbih.ba/stranica/servisne-informacije",
  "sponzor": null,
- "greske": [
-  "grijanje: The read operation timed out"
- ]
+ "greske": []
 }
