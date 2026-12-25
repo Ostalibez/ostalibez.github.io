@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-25 07:01",
+ "azurirano": "2026-12-25 09:01",
  "status": {
   "grijanje": {
    "ok": false,
@@ -44,6 +44,27 @@
     "Kenana Brkanića"
    ],
    "izvor": "https://www.viksa.ba/clanak/12297"
+  },
+  {
+   "datum": "2026-12-25",
+   "objava": "25.12.2026 08:45",
+   "naslov": "Informacija o radovima na vodovodnoj mreži za dan 25.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Mala Berkuša",
+    "Bjelavica",
+    "Nalina",
+    "Rosulje",
+    "Smaila Šikala",
+    "Humska",
+    "Brezanska",
+    "Brezanska čikma",
+    "Barska",
+    "Ruževik",
+    "Ferhat paše Sokolovića",
+    "Braće Tokovića"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12298"
   }
  ],
  "struja": [
