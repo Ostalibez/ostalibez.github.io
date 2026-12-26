@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-26 22:31",
+ "azurirano": "2026-12-27 00:01",
  "status": {
   "grijanje": {
    "ok": false,
@@ -25,18 +25,6 @@
   }
  },
  "voda": [
-  {
-   "datum": "2026-12-26",
-   "objava": "25.12.2026 15:44",
-   "naslov": "Informacija o planiranim radovima na vodovodnoj mreži za dane 26., 27. i 28.12.2026.",
-   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
-   "ulice": [
-    "Kaukčijina",
-    "Ejuba Ademovića",
-    "Stolačka"
-   ],
-   "izvor": "https://www.viksa.ba/clanak/12304"
-  },
   {
    "datum": "2026-12-27",
    "objava": "25.12.2026 15:44",
