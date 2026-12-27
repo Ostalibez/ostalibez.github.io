@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-27 13:31",
+ "azurirano": "2026-12-27 15:31",
  "status": {
   "grijanje": {
    "ok": false,
@@ -1341,5 +1341,7 @@
  ],
  "struja_izvor": "https://www.epbih.ba/stranica/servisne-informacije",
  "sponzor": null,
- "greske": []
+ "greske": [
+  "struja: <urlopen error _ssl.c:994: The handshake operation timed out>"
+ ]
 }
