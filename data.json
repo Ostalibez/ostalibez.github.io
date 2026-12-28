@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-28 07:31",
+ "azurirano": "2026-12-28 08:31",
  "status": {
   "grijanje": {
    "ok": false,
@@ -44,6 +44,33 @@
     "Rajlovačka cesta"
    ],
    "izvor": "https://www.viksa.ba/clanak/12304"
+  },
+  {
+   "datum": "2026-12-28",
+   "objava": "28.12.2026 08:28",
+   "naslov": "Informacija o radovima na vodovodnoj mreži za dan 28.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Alipašina",
+    "Kenana Brkanića",
+    "Muhidina Čomage",
+    "Fadila Hadžića",
+    "Aleja Bosne Srebrene",
+    "Pofalićka",
+    "Esada Midžića",
+    "Rajlovačka cesta",
+    "Smaila Šikala",
+    "Humska",
+    "Poturovići",
+    "Trebevićka",
+    "Travnička",
+    "Kamenica",
+    "Kamenica potok",
+    "Trg Zlatnih ljiljana",
+    "Milinkladska",
+    "Evlije Čelebije"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12305"
   }
  ],
  "struja": [
