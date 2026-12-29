@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-29 07:31",
+ "azurirano": "2026-12-29 08:31",
  "status": {
   "grijanje": {
    "ok": false,
@@ -49,6 +49,36 @@
     "Rosulje VIII"
    ],
    "izvor": "https://www.viksa.ba/clanak/12309"
+  },
+  {
+   "datum": "2026-12-29",
+   "objava": "29.12.2026 08:07",
+   "naslov": "Informacija o radovima na vodovodnoj mreži za dan 29.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Nedžada Mušića",
+    "Sedrenik",
+    "Grličića brdo",
+    "Rosulje X",
+    "Partizanskog odreda Zvijezda",
+    "Nova cesta",
+    "Radnička",
+    "Avde Smajlovića",
+    "Pavla Lukača",
+    "Derviša Numića",
+    "Smaila Šikala",
+    "Humska",
+    "Avde Hodžića",
+    "Mahmuta Bušatlije",
+    "Trebevićka",
+    "Travnička",
+    "Kamenica",
+    "Kamenica potok",
+    "Muhameda Hadžijahića",
+    "Zuke Džumhura",
+    "Pofalićka"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12310"
   }
  ],
  "struja": [
