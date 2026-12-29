@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-29 14:31",
+ "azurirano": "2026-12-29 16:01",
  "status": {
   "grijanje": {
    "ok": false,
@@ -79,6 +79,32 @@
     "Pofalićka"
    ],
    "izvor": "https://www.viksa.ba/clanak/12310"
+  },
+  {
+   "datum": "2026-12-30",
+   "objava": "29.12.2026 15:55",
+   "naslov": "Informacija o planiranim radovima na vodovodnoj mreži za dan 30.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Šipska",
+    "Jukićeva",
+    "Blagovac III",
+    "Viteška",
+    "Vrandučka",
+    "Smaila Šikala",
+    "Humska",
+    "Briješće brdo",
+    "Kamenica",
+    "Kamenica potok",
+    "Kobilja Glava",
+    "Šip",
+    "Velešići",
+    "Pofalići",
+    "Ciglane",
+    "Koševsko brdo",
+    "Gorica"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12315"
   }
  ],
  "struja": [
