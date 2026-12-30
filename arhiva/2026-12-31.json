@@ -1,0 +1,51 @@
+{
+ "azurirano": "2026-12-31 00:01",
+ "status": {
+  "grijanje": {
+   "ok": false,
+   "tekst": "Ne grije se: Podvožnjak, Bulevar Meše Selimovića br. 23 (3 posl. prostora): Curenje tehnološke vode u poslovnom prostoru.",
+   "kratko": "ne grije Podvožnjak (3 PP)",
+   "objekti": [
+    {
+     "kotlovnica": "Podvožnjak",
+     "adresa": "Bulevar Meše Selimovića br. 23",
+     "nadleznost": "Vlasnik",
+     "od": "Petak, 18.12.2026. 11:00",
+     "do": "",
+     "stanova": "3 posl. prostora",
+     "razlog": "Curenje tehnološke vode u poslovnom prostoru."
+    }
+   ],
+   "izvor": "https://www.toplanesarajevo.ba/korisnici/obavijest-o-radovima"
+  },
+  "plin": {
+   "ok": true,
+   "tekst": "Sarajevogas nema objavljenih najava prekida.",
+   "izvor": "https://www.sarajevogas.ba/category/vijesti/servisna-informacija/"
+  }
+ },
+ "voda": [
+  {
+   "datum": "2026-12-31",
+   "objava": "30.12.2026 15:44",
+   "naslov": "Informacija o planiranim radovima na vodovodnoj mreži za dan 31.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Briješće brdo",
+    "Branilaca Hotonja",
+    "Muhidina Čomage",
+    "Vrandučka",
+    "Smaila Šikala",
+    "Mahmutovac",
+    "Mudželeti mali",
+    "Bardakčije",
+    "Šejh Juje"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12321"
+  }
+ ],
+ "struja": [],
+ "struja_izvor": "https://www.epbih.ba/stranica/servisne-informacije",
+ "sponzor": null,
+ "greske": []
+}
