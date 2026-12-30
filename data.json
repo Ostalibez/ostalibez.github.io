@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-30 15:31",
+ "azurirano": "2026-12-30 16:01",
  "status": {
   "grijanje": {
    "ok": false,
@@ -79,6 +79,24 @@
     "Gorica"
    ],
    "izvor": "https://www.viksa.ba/clanak/12316"
+  },
+  {
+   "datum": "2026-12-31",
+   "objava": "30.12.2026 15:44",
+   "naslov": "Informacija o planiranim radovima na vodovodnoj mreži za dan 31.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Briješće brdo",
+    "Branilaca Hotonja",
+    "Muhidina Čomage",
+    "Vrandučka",
+    "Smaila Šikala",
+    "Mahmutovac",
+    "Mudželeti mali",
+    "Bardakčije",
+    "Šejh Juje"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12321"
   }
  ],
  "struja": [
