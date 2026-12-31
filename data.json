@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-31 07:31",
+ "azurirano": "2026-12-31 09:01",
  "status": {
   "grijanje": {
    "ok": false,
@@ -42,6 +42,30 @@
     "Šejh Juje"
    ],
    "izvor": "https://www.viksa.ba/clanak/12321"
+  },
+  {
+   "datum": "2026-12-31",
+   "objava": "31.12.2026 08:36",
+   "naslov": "Informacija o radovima na vodovodnoj mreži za dan 31.12.2026.",
+   "napomena": "Normalizaciju u vodosnabdijevanju očekujemo po okončanju radova u poslijepodnevnim satima.",
+   "ulice": [
+    "Brezanska",
+    "Briješće brdo",
+    "Vrandučka",
+    "Branilaca Hotonja",
+    "Muhidina Čomage",
+    "Smaila Šikala",
+    "Mahmutovac",
+    "Mudželeti mali",
+    "Bardakčije",
+    "Breka",
+    "Šejh Juje",
+    "Šerifa Loje",
+    "Idriza Ahmetovića",
+    "Zuke Džumhura",
+    "Huseina Đoze"
+   ],
+   "izvor": "https://www.viksa.ba/clanak/12322"
   }
  ],
  "struja": [
