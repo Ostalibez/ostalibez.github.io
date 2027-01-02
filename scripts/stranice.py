@@ -26,6 +26,11 @@ OPCINE = {
     "Centar": "centar", "Stari Grad": "stari-grad", "Novo Sarajevo": "novo-sarajevo", "Novi Grad": "novi-grad",
     "Ilidža": "ilidza", "Vogošća": "vogosca", "Hadžići": "hadzici", "Ilijaš": "ilijas", "Trnovo": "trnovo",
 }
+# za opise: "Koje ulice na Ilidži ostaju bez struje"
+GDJE = {
+    "Centar": "u Centru", "Stari Grad": "u Starom Gradu", "Novo Sarajevo": "u Novom Sarajevu", "Novi Grad": "u Novom Gradu",
+    "Ilidža": "na Ilidži", "Vogošća": "u Vogošći", "Hadžići": "u Hadžićima", "Ilijaš": "u Ilijašu", "Trnovo": "u Trnovu",
+}
 # Neka od poznatijih naselja po općinama, da se stranica općine nađe i po imenu naselja
 NASELJA = {
     "Centar": "Marijin Dvor, Koševo, Koševsko Brdo, Ciglane, Bjelave, Mejtaš, Breka, Gorica, Skenderija i Betanija",
@@ -283,8 +288,8 @@ def napravi(data):
                    "<p>Po broju dana s najavom ViK-a. Ako je tvoja ulica ovdje, isplati se pratiti najave.</p>"
                    + chips([(u, f"{len(d)} {'dan' if len(d) % 10 == 1 and len(d) % 100 != 11 else 'dana'}") for u, d in naj]))
     stranice["voda/"] = stranica(
-        "voda/", "Nestanak vode Sarajevo danas – spisak ulica | Ostali bez",
-        "Koje ulice u Sarajevu danas i sutra ostaju bez vode? Spisak ulica iz najava ViK-a, osvježen svakih 30 minuta.",
+        "voda/", "Nestanak vode Sarajevo danas: koje ulice su bez vode",
+        "Je li tvoja ulica na spisku? Ulice bez vode danas i sutra i kad se voda vraća, iz najava ViK-a. Provjera svakih 30 minuta.",
         "Nestanak vode u Sarajevu danas i sutra", uvod, data, tijelo,
         [("Zašto nema vode u mojoj ulici?",
           "Najčešće zbog popravke kvara na vodovodnoj mreži. ViK objavljuje ulice u kojima može doći do prekida, a voda se obično vraća poslijepodne, kad se radovi završe."),
@@ -297,8 +302,8 @@ def napravi(data):
     # --- struja ---
     n_ul = len({r[1] for r in struja})
     stranice["struja/"] = stranica(
-        "struja/", "Nestanak struje Sarajevo danas – isključenja po ulicama | Ostali bez",
-        "Planska isključenja struje u Kantonu Sarajevo za danas i sutra, po općinama, ulicama i kućnim brojevima. Najave Elektroprivrede BiH.",
+        "struja/", "Nestanak struje Sarajevo danas: ulice i vrijeme",
+        "Nema struje ili je tek najavljeno? Provjeri ulicu, kućni broj i od kad do kad traje isključenje. Najave Elektroprivrede BiH za sve općine.",
         "Isključenja struje u Sarajevu – najave po ulicama",
         (f"Elektroprivreda BiH najavljuje isključenja u {n_ul} ulica Kantona Sarajevo. Ispod su ulica, kućni brojevi i vrijeme."
          if struja else "Ovdje su planska isključenja struje Elektroprivrede BiH za Kanton Sarajevo. Trenutno nema najava."),
@@ -363,8 +368,8 @@ def napravi(data):
                    "Elektroprivreda najave objavljuje po ulicama i kućnim brojevima, pa je najsigurnije potražiti svoju ulicu "
                    '<a href="/#top">na početnoj stranici</a>.</p>')
         stranice[slug + "/"] = stranica(
-            slug + "/", f"Nestanak struje {o} Sarajevo danas | Ostali bez",
-            f"Isključenja struje u općini {o} za danas i sutra: ulice, kućni brojevi i vrijeme. Najave Elektroprivrede BiH za Kanton Sarajevo.",
+            slug + "/", f"Nestanak struje {o if 'Sarajevo' in o else o + ' Sarajevo'} danas: spisak ulica",
+            f"Koje ulice {GDJE[o]} ostaju bez struje danas i sutra? Kućni brojevi i tačno vrijeme, iz najava Elektroprivrede BiH.",
             f"Nestanak struje – {o}", uvod, data, tijelo,
             [(f"Gdje vidjeti isključenja struje za {o}?",
               f"Elektroprivreda BiH objavljuje planska isključenja po općinama. Ovdje su izdvojena samo ona za općinu {o}, osvježena svakih 30 minuta."),
