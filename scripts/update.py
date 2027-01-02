@@ -116,6 +116,8 @@ def struja():
     rows = []
     for ed, row in re.findall(r'<tr class="item" data-ed="(\w+)"[^>]*>(.*?)</tr>', page, re.S):
         tds = [text(t) for t in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if tds and tds[0] == "Hadžici":  # Elektroprivreda piše bez kvačice
+            tds[0] = "Hadžići"
         if len(tds) < 5 or tds[0] not in KS:
             continue
         dan = parse_date(tds[3])
